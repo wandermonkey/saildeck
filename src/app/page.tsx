@@ -445,8 +445,12 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* ================= GOOGLE REVIEWS ================= */}
-      <GoogleReviews data={reviews} />
+      {/* ================= GOOGLE REVIEWS =================
+          Only real reviews are shown. Until GOOGLE_PLACE_ID and
+          GOOGLE_PLACES_API_KEY are set (or the Places API is down),
+          getReviews() returns the placeholder set, and the section is left
+          out rather than publishing invented reviews. */}
+      {!reviews.isSample && <GoogleReviews data={reviews} />}
 
       {/* ================= AGENTS & B2B ================= */}
       <Section>
