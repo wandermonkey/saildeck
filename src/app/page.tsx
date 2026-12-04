@@ -7,7 +7,6 @@ import { YachtCard } from "@/components/YachtCard";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
-import { GoogleReviews } from "@/components/GoogleReviews";
 import { HeroVideo } from "@/components/HeroVideo";
 import { PopularSearches } from "@/components/PopularSearches";
 import { Button, Section, SectionHead, SectionTitle } from "@/components/ui";
@@ -24,7 +23,6 @@ import { posts, formatPostDate } from "@/data/blog";
 import { charterOccasions } from "@/data/company";
 import { site, whatsappLink } from "@/lib/site";
 import { buildMetadata, faqSchema } from "@/lib/seo";
-import { getReviews } from "@/lib/reviews";
 
 export const metadata: Metadata = buildMetadata({
   // The root layout's title template does not apply to this page's own
@@ -102,7 +100,7 @@ const featuredSlugs: (string | null)[] = [
 ];
 
 export default async function HomePage() {
-  const [reviews, yachts] = await Promise.all([getReviews(), getYachts()]);
+  const yachts = await getYachts();
   const homeFaqs = buildHomeFaqs(yachts);
   // A featured slug whose boat was hidden in the admin shows as an empty slot.
   const featured = featuredSlugs.map((slug) => (slug ? yachts.find((y) => y.slug === slug) ?? null : null));
@@ -444,13 +442,6 @@ export default async function HomePage() {
           </div>
         </div>
       </Section>
-
-      {/* ================= GOOGLE REVIEWS =================
-          Only real reviews are shown. Until GOOGLE_PLACE_ID and
-          GOOGLE_PLACES_API_KEY are set (or the Places API is down),
-          getReviews() returns the placeholder set, and the section is left
-          out rather than publishing invented reviews. */}
-      {!reviews.isSample && <GoogleReviews data={reviews} />}
 
       {/* ================= AGENTS & B2B ================= */}
       <Section>
