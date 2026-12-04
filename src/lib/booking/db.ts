@@ -103,7 +103,8 @@ export function db(): Promise<Client> {
     ready = (async () => {
       const client = connect();
       await client.executeMultiple(SCHEMA);
-      await ensureEnvAdmin(client);
+      // A failure here must never take the site (or the build) down with it.
+      await ensureEnvAdmin(client).catch((err) => console.error("Could not set the admin login from ADMIN_USERNAME / ADMIN_PASSWORD:", err));
       return client;
     })();
     // A failed connect should be retried on the next request, not cached.
@@ -139,17 +140,13 @@ async function ensureEnvAdmin(client: Client) {
   const row = res.rows[0];
   if (row && verifyPassword(password, String(row.password_hash), String(row.password_salt))) return;
 
+  // One upsert rather than check-then-insert: `next build` runs several
+  // workers at once, and each of them gets here at the same moment.
   const { hash, salt } = hashPassword(password);
-  if (row) {
-    await client.execute({
-      sql: `UPDATE admin_users SET password_hash = ?, password_salt = ? WHERE username = ?`,
-      args: [hash, salt, username],
-    });
-  } else {
-    await client.execute({
-      sql: `INSERT INTO admin_users (id, username, password_hash, password_salt, created_at) VALUES (?,?,?,?,?)`,
-      args: [randomUUID(), username, hash, salt, Date.now()],
-    });
-  }
+  await client.execute({
+    sql: `INSERT INTO admin_users (id, username, password_hash, password_salt, created_at) VALUES (?,?,?,?,?)
+          ON CONFLICT(username) DO UPDATE SET password_hash = excluded.password_hash, password_salt = excluded.password_salt`,
+    args: [randomUUID(), username, hash, salt, Date.now()],
+  });
   console.log(`Admin login "${username}" set from ADMIN_USERNAME / ADMIN_PASSWORD.`);
 }
