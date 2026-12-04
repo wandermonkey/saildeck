@@ -102,6 +102,15 @@ export function db(): Promise<Client> {
   if (!ready) {
     ready = (async () => {
       const client = connect();
+      if (!process.env.TURSO_DATABASE_URL) {
+        // A local SQLite file is shared by every process on the machine —
+        // `next build` alone runs several page-data workers at once, all
+        // creating and seeding a fresh file together. Without a busy
+        // timeout SQLite fails the losers with SQLITE_BUSY instead of making
+        // them wait; WAL lets readers carry on while one of them writes.
+        await client.execute("PRAGMA busy_timeout = 15000");
+        await client.execute("PRAGMA journal_mode = WAL");
+      }
       await client.executeMultiple(SCHEMA);
       // A failure here must never take the site (or the build) down with it.
       await ensureEnvAdmin(client).catch((err) => console.error("Could not set the admin login from ADMIN_USERNAME / ADMIN_PASSWORD:", err));
