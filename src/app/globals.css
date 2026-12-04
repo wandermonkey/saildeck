@@ -226,3 +226,381 @@
 
 .animate-menu { animation: fade-in-down 0.22s var(--ease-out-expo) both }
 .animate-marquee { animation: marquee 40s linear infinite }
+
+/* --------------------------------------------------------------------------
+   Sundown Society (/sundown-society)
+
+   The one page on the site that deliberately leaves the light theme: it sells
+   an evening, so it is dressed as one — dusk violet ground, coral and gold
+   light. Everything is scoped under `.sundown` so nothing leaks site-wide.
+   -------------------------------------------------------------------------- */
+
+.sundown {
+  /* Neon party palette */
+  --sd-night: #0a0616;
+  --sd-plum: #1a0b33;
+  --sd-violet: #9d4dff;
+  --sd-rose: #ff2bd1;
+  --sd-coral: #ff6b2b;
+  --sd-amber: #ffa62b;
+  --sd-gold: #ffe83d;
+  --sd-aqua: #22f3ff;
+  --sd-lime: #b8ff3d;
+  --sd-cream: #fff6ea;
+  background: var(--sd-night);
+  color: var(--sd-cream);
+}
+
+.sundown h1, .sundown h2, .sundown h3 { color: #fff; }
+.sundown ::selection { background: var(--sd-coral); color: #fff; }
+.sundown :focus-visible { outline-color: var(--sd-gold); }
+
+.sd-gradient-text {
+  background: linear-gradient(100deg, var(--sd-gold) 0%, var(--sd-amber) 25%, var(--sd-coral) 55%, var(--sd-rose) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sd-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--sd-gold);
+}
+
+/* The sun: a soft disc that slowly breathes, with a halo. */
+.sd-sun {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 45%, #fff3d6 0%, var(--sd-amber) 38%, var(--sd-coral) 62%, rgba(232, 93, 117, 0) 72%);
+  filter: blur(0.5px);
+  animation: sd-breathe 7s ease-in-out infinite;
+}
+.sd-halo {
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 179, 71, 0.38) 0%, rgba(255, 122, 89, 0.16) 35%, rgba(18, 12, 36, 0) 68%);
+}
+
+/* Sun reflection on water: horizontal bands that shimmer side to side. */
+.sd-reflection {
+  background: repeating-linear-gradient(180deg, rgba(255, 199, 125, 0.75) 0 3px, transparent 3px 11px);
+  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 50% 100% at 50% 0%, #000 0%, transparent 75%);
+  animation: sd-shimmer 5s ease-in-out infinite;
+}
+
+.sd-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.sd-pass {
+  background: linear-gradient(160deg, #fffbe0 0%, #ffe83d 40%, #ff7ae3 100%);
+  box-shadow: 0 30px 60px -25px rgba(255, 122, 89, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+}
+
+.sd-icon-btn {
+  display: grid;
+  place-items: center;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  transition: border-color 0.2s, background 0.2s;
+}
+.sd-icon-btn:hover { border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.06); }
+
+.sd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.95rem 1.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sd-night);
+  background: linear-gradient(100deg, var(--sd-gold), var(--sd-amber) 45%, var(--sd-coral));
+  background-size: 180% 100%;
+  box-shadow: 0 14px 34px -14px rgba(255, 122, 89, 0.9);
+  transition: background-position 0.6s var(--ease-out-expo), transform 0.3s var(--ease-out-expo);
+}
+.sd-btn:hover { background-position: 100% 0; transform: translateY(-2px); }
+
+.sd-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.95rem 1.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.3s, background 0.3s;
+}
+.sd-btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+.sd-fade { animation: fade-in-down 0.45s var(--ease-out-expo) both; }
+
+.sd-card-glow { position: relative; isolation: isolate; }
+.sd-card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(140deg, var(--sd-gold), var(--sd-coral) 45%, var(--sd-violet));
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out-expo);
+}
+.sd-card-glow:hover::before { opacity: 1; }
+
+.sd-faq summary::-webkit-details-marker { display: none; }
+.sd-faq[open] .sd-faq-icon { transform: rotate(45deg); }
+
+@keyframes sd-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+@keyframes sd-shimmer {
+  0%, 100% { transform: translateX(-2%) scaleX(1); opacity: 0.8; }
+  50% { transform: translateX(2%) scaleX(1.05); opacity: 0.55; }
+}
+@keyframes sd-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.sd-float { animation: sd-float 6s ease-in-out infinite; }
+
+/* ---- Sundown Society: motion layer ------------------------------------- */
+
+/* Slow cinematic push-in on the hero photo. */
+.sd-kenburns { animation: sd-kenburns 24s ease-out both; transform-origin: 65% 60%; }
+@keyframes sd-kenburns { from { transform: scale(1.14); } to { transform: scale(1); } }
+
+/* "Sundown" rises in letter by letter. */
+.sd-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em) rotate(4deg);
+  filter: blur(6px);
+  animation: sd-letter 1.1s var(--ease-out-expo) forwards;
+}
+@keyframes sd-letter { to { opacity: 1; transform: none; filter: blur(0); } }
+
+.sd-rise { opacity: 0; animation: sd-rise 1s var(--ease-out-expo) forwards; }
+@keyframes sd-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* The hero sun sinks as you scroll (driven by --sd-scroll, 0 → 1). */
+.sd-sink { transform: translateY(calc(var(--sd-scroll, 0) * 38vh)); transition: transform 0.1s linear; }
+
+/* Drifting golden sparkles — light catching on water. */
+.sd-spark {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff3d6 0%, rgba(255, 179, 71, 0.8) 40%, transparent 70%);
+  animation: sd-spark var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+  opacity: 0;
+}
+@keyframes sd-spark {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(var(--dx, 30px), -90px) scale(1.1); }
+}
+
+/* Water shimmer along the hero's bottom edge. */
+.sd-water {
+  background: repeating-linear-gradient(90deg, transparent 0 40px, rgba(255, 199, 125, 0.18) 40px 90px, transparent 90px 160px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%);
+  mask-image: linear-gradient(180deg, transparent, #000 60%);
+  animation: sd-water 14s linear infinite;
+}
+@keyframes sd-water { to { background-position: 320px 0; } }
+
+/* Scroll progress, top of the viewport. */
+.sd-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--sd-progress, 0));
+  background: linear-gradient(90deg, var(--sd-gold), var(--sd-coral), var(--sd-rose));
+  box-shadow: 0 0 12px rgba(255, 122, 89, 0.7);
+}
+
+/* Photo film strip — two rows gliding in opposite directions. */
+.sd-strip { animation: marquee 70s linear infinite; }
+.sd-strip-rev { animation: marquee 80s linear infinite reverse; }
+.sd-strip-wrap:hover .sd-strip,
+.sd-strip-wrap:hover .sd-strip-rev { animation-play-state: paused; }
+
+/* Gentle sheen that sweeps across a card on hover. */
+.sd-sheen { position: relative; overflow: hidden; }
+.sd-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 1.1s var(--ease-out-expo);
+  pointer-events: none;
+}
+.sd-sheen:hover::after { transform: translateX(120%); }
+
+/* Sunset pulse on the sun-path's sun. */
+.sd-pulse { animation: sd-pulse 3.2s ease-in-out infinite; }
+@keyframes sd-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 122, 89, 0.55); }
+  50% { box-shadow: 0 0 0 18px rgba(255, 122, 89, 0); }
+}
+
+/* ---- Sundown Society: pop layer ---------------------------------------- */
+
+.font-pop { font-family: var(--font-pop), var(--font-body); }
+
+/* Outlined display text, filled on hover. */
+.sd-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--sd-cream);
+}
+@media (min-width: 768px) { .sd-outline { -webkit-text-stroke-width: 3px; } }
+
+/* Big soft colour blobs that drift behind sections. */
+.sd-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  animation: sd-blob 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes sd-blob {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8%, -10%) scale(1.15); }
+  100% { transform: translate(-6%, 8%) scale(0.95); }
+}
+
+/* Spinning circular badge. */
+.sd-spin { animation: sd-spin 18s linear infinite; }
+@keyframes sd-spin { to { transform: rotate(360deg); } }
+
+/* Crossed tape tickers. */
+.sd-tape { font-family: var(--font-pop), var(--font-body); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; }
+
+/* Polaroid-style photo card. */
+.sd-polaroid {
+  background: #fff;
+  padding: 0.6rem 0.6rem 2.4rem;
+  border-radius: 0.6rem;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.sd-polaroid:hover { transform: rotate(0deg) scale(1.04) !important; z-index: 5; }
+
+/* Sticker labels that bob about. */
+.sd-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.55rem 1rem;
+  font-family: var(--font-pop), var(--font-body);
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+  animation: sd-bob 4.5s ease-in-out infinite;
+}
+@keyframes sd-bob {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 3deg)); }
+}
+
+/* Hover lift-and-tilt for bento photos. */
+.sd-tilt { transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo); }
+.sd-tilt:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 30px 60px -25px rgba(255, 61, 139, 0.6); }
+
+/* Gradient border ring. */
+.sd-ring { position: relative; }
+.sd-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--sd-gold), var(--sd-rose), var(--sd-violet), var(--sd-aqua));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Animated gradient fill for headline words. */
+.sd-flow {
+  background: linear-gradient(90deg, var(--sd-gold), var(--sd-coral), var(--sd-rose), var(--sd-violet), var(--sd-aqua), var(--sd-gold));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sd-flow 8s linear infinite;
+}
+@keyframes sd-flow { to { background-position: 300% 0; } }
+
+/* Hero photo reels — columns of photos gliding vertically, looping seamlessly
+   (each column's photos are rendered twice, so -50% lands on an identical frame). */
+.sd-col-up { animation: sd-col 38s linear infinite; }
+.sd-col-down { animation: sd-col 46s linear infinite reverse; }
+.sd-col-up-slow { animation: sd-col 54s linear infinite; }
+@keyframes sd-col { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.sd-reels:hover .sd-col-up,
+.sd-reels:hover .sd-col-down,
+.sd-reels:hover .sd-col-up-slow { animation-play-state: paused; }
+.sd-reels {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+/* ---- Sundown Society: neon glow ---------------------------------------- */
+
+.sundown .sd-flow {
+  background-image: linear-gradient(90deg, var(--sd-gold), var(--sd-coral), var(--sd-rose), var(--sd-violet), var(--sd-aqua), var(--sd-lime), var(--sd-gold));
+  filter: drop-shadow(0 0 22px rgba(255, 43, 209, 0.45));
+}
+.sundown .sd-btn {
+  background: linear-gradient(100deg, var(--sd-gold), var(--sd-coral) 50%, var(--sd-rose));
+  background-size: 180% 100%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15) inset, 0 0 28px rgba(255, 43, 209, 0.55), 0 14px 34px -14px rgba(255, 107, 43, 0.9);
+}
+.sundown .sd-btn:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset, 0 0 44px rgba(255, 43, 209, 0.8), 0 18px 40px -14px rgba(255, 107, 43, 1); }
+.sundown .sd-btn-ghost { border-color: var(--sd-aqua); box-shadow: 0 0 18px rgba(34, 243, 255, 0.3), inset 0 0 12px rgba(34, 243, 255, 0.15); }
+.sundown .sd-btn-ghost:hover { background: rgba(34, 243, 255, 0.12); border-color: var(--sd-aqua); }
+.sundown .sd-sticker { box-shadow: 0 0 24px color-mix(in srgb, currentColor 0%, var(--sd-rose) 45%), 0 12px 30px -10px rgba(0, 0, 0, 0.6); }
+.sd-neon-text { text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 24px var(--sd-rose), 0 0 48px var(--sd-violet); }
+
+/* Neon grid floor behind the hero, like a club light-wall. */
+.sd-grid-floor {
+  background-image:
+    linear-gradient(rgba(255, 43, 209, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 243, 255, 0.18) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 30% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 30% 40%, #000 20%, transparent 75%);
+  animation: sd-grid 12s linear infinite;
+}
+@keyframes sd-grid { to { background-position: 0 64px, 64px 0; } }
+
+/* Slow drift on the skyline band. */
+.sd-skyline { animation: sd-skyline 30s ease-in-out infinite alternate; }
+@keyframes sd-skyline { from { transform: scale(1.05) translateX(0); } to { transform: scale(1.15) translateX(-3%); } }
