@@ -2,6 +2,8 @@ import "server-only";
 import { createClient, type Client } from "@libsql/client";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
+import { hashPassword, verifyPassword } from "@/lib/admin/password";
 
 /**
  * Booking database.
@@ -101,10 +103,53 @@ export function db(): Promise<Client> {
     ready = (async () => {
       const client = connect();
       await client.executeMultiple(SCHEMA);
+      await ensureEnvAdmin(client);
       return client;
     })();
     // A failed connect should be retried on the next request, not cached.
     ready.catch(() => (ready = null));
   }
   return ready;
+}
+
+/**
+ * Creates or resets one admin login from the ADMIN_USERNAME and
+ * ADMIN_PASSWORD settings, so a host with no terminal (Hostinger's web-app
+ * plan) can still get its first admin, or recover a forgotten password,
+ * by editing two settings in its control panel. Runs once per server start;
+ * does nothing when either setting is missing.
+ *
+ * While both are set, that account's password always matches ADMIN_PASSWORD
+ * — a password changed any other way is reset on the next restart. Remove
+ * the settings to stop that.
+ */
+async function ensureEnvAdmin(client: Client) {
+  const username = process.env.ADMIN_USERNAME?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD;
+  if (!username || !password) return;
+  if (password.length < 8) {
+    console.warn("ADMIN_PASSWORD is shorter than 8 characters, so the admin login was not created or reset.");
+    return;
+  }
+
+  const res = await client.execute({
+    sql: `SELECT password_hash, password_salt FROM admin_users WHERE username = ?`,
+    args: [username],
+  });
+  const row = res.rows[0];
+  if (row && verifyPassword(password, String(row.password_hash), String(row.password_salt))) return;
+
+  const { hash, salt } = hashPassword(password);
+  if (row) {
+    await client.execute({
+      sql: `UPDATE admin_users SET password_hash = ?, password_salt = ? WHERE username = ?`,
+      args: [hash, salt, username],
+    });
+  } else {
+    await client.execute({
+      sql: `INSERT INTO admin_users (id, username, password_hash, password_salt, created_at) VALUES (?,?,?,?,?)`,
+      args: [randomUUID(), username, hash, salt, Date.now()],
+    });
+  }
+  console.log(`Admin login "${username}" set from ADMIN_USERNAME / ADMIN_PASSWORD.`);
 }
