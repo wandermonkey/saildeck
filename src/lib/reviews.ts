@@ -29,8 +29,8 @@ export async function getReviews(): Promise<ReviewsResult> {
   if (!PLACE_ID || !API_KEY) {
     return {
       reviews: sampleReviews,
-      rating: site.rating.value,
-      total: site.rating.count,
+      rating: 0,
+      total: 0,
       isSample: true,
       profileUrl,
     };
@@ -68,8 +68,8 @@ export async function getReviews(): Promise<ReviewsResult> {
 
     return {
       reviews,
-      rating: data.rating ?? site.rating.value,
-      total: data.userRatingCount ?? site.rating.count,
+      rating: data.rating ?? 0,
+      total: data.userRatingCount ?? reviews.length,
       isSample: false,
       profileUrl,
     };
@@ -78,8 +78,8 @@ export async function getReviews(): Promise<ReviewsResult> {
     console.warn("[reviews] falling back to sample content:", err);
     return {
       reviews: sampleReviews,
-      rating: site.rating.value,
-      total: site.rating.count,
+      rating: 0,
+      total: 0,
       isSample: true,
       profileUrl,
     };

@@ -11,7 +11,7 @@ import { AgentSignupForm } from "@/components/AgentSignupForm";
 import { SectionTitle } from "@/components/ui";
 import {
   TagIcon, ShieldIcon, HeadsetIcon, CalendarIcon, CheckIcon,
-  UsersIcon, PinIcon, ArrowIcon, WhatsAppIcon, StarIcon,
+  UsersIcon, PinIcon, ArrowIcon, WhatsAppIcon,
 } from "@/components/icons";
 
 import { inr, type Yacht } from "@/data/yachts";
@@ -201,13 +201,6 @@ export default async function AgentsPage() {
       {/* ================= TRUST BAR ================= */}
       <div className="border-b border-line bg-white py-4">
         <div className="container-x flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm text-muted">
-          <span className="flex items-center gap-1.5">
-            <span className="flex text-[#FBBC05]">
-              {[...Array(5)].map((_, i) => <StarIcon key={i} className="h-3.5 w-3.5" />)}
-            </span>
-            <strong className="text-navy">{site.rating.value}</strong> from {site.rating.count} direct-guest reviews
-          </span>
-          <span className="hidden h-4 w-px bg-line sm:block" />
           <span>Licensed captain &amp; crew on every boat</span>
           <span className="hidden h-4 w-px bg-line sm:block" />
           <span>Same-day quotes on WhatsApp</span>

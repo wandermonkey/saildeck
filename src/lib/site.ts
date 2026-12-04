@@ -28,9 +28,6 @@ export const site = {
   hours: "Mo-Su 07:00-22:00",
   priceRange: "₹₹₹",
 
-  /** Shown in the Google reviews block. Update when the real count moves. */
-  rating: { value: 4.9, count: 287 },
-
   social: {
     instagram: "https://www.instagram.com/saildeck",
     facebook: "https://www.facebook.com/saildeck",

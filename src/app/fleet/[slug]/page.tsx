@@ -16,14 +16,14 @@ import { Faq } from "@/components/Faq";
 import { BookingWidget } from "@/components/booking/BookingWidget";
 import { SectionTitle, Pill } from "@/components/ui";
 import {
-  CheckIcon, ArrowIcon, WhatsAppIcon, PhoneIcon, StarIcon,
+  CheckIcon, ArrowIcon, WhatsAppIcon, PhoneIcon,
   UsersIcon, RulerIcon, BedIcon, AnchorIcon, PinIcon, CreditCardIcon,
 } from "@/components/icons";
 
 import { inr, standardInclusions, basePrice } from "@/data/yachts";
 import { getYachts, getYacht } from "@/lib/catalog/store";
 import { destinations } from "@/data/destinations";
-import { buildMetadata, breadcrumbSchema, faqSchema, aggregateRatingSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { site, whatsappLink, telLink } from "@/lib/site";
 
 /** Pre-renders every boat page at build time — instant TTFB, perfect CWV.
@@ -96,7 +96,6 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
     // Absolute URLs — schema.org validators reject relative image paths.
     image: yacht.gallery.map((g) => new URL(g.src, site.url).toString()),
     brand: { "@type": "Brand", name: site.name },
-    aggregateRating: aggregateRatingSchema(),
     offers: {
       "@type": "Offer",
       price: cheapestSlot ? cheapestSlot.amount : yacht.pricePerHour,
@@ -135,12 +134,6 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
         imageAlt={yacht.gallery[0].alt}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <span className="flex items-center gap-1.5 text-sm text-white/85">
-            <span className="flex text-[#FBBC05]">
-              {[...Array(5)].map((_, i) => <StarIcon key={i} className="h-4 w-4" />)}
-            </span>
-            {site.rating.value} · {site.rating.count} reviews
-          </span>
           {places.map((p) => (
             <span
               key={p.slug}
