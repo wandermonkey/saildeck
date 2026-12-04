@@ -25,7 +25,6 @@ const columns: Column[] = [
     href: "/fleet",
     links: [
       { label: "Our Fleet", href: "/fleet" },
-      { label: "Events", href: "/events" },
       { label: "Sundown Society", href: "/sundown-society" },
       { label: "Experiences & Events", href: "/products" },
       { label: "Charter Types", href: "/charters" },

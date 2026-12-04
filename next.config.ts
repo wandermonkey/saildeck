@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
   compress: true,
   async redirects() {
     return [
+      // The sample events page was retired; Sundown Society is the events page now.
+      {
+        source: "/events",
+        destination: "/sundown-society",
+        permanent: true,
+      },
       // Management moved from under /about to the top level when it was
       // promoted into the main menu. Permanent redirects so the old URLs keep
       // whatever authority they had picked up.

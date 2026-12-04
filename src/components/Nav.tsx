@@ -107,11 +107,11 @@ export function Nav() {
               )}
             </Link>
             <Link
-              href="/events"
-              data-cta="topbar-events"
+              href="/sundown-society"
+              data-cta="topbar-sundown-society"
               className="rounded-full bg-amber px-3.5 py-1.5 text-[11px] font-semibold text-navy transition-all hover:brightness-95"
             >
-              Events
+              Sundown Society
             </Link>
           </div>
         </div>
@@ -314,11 +314,11 @@ function MobileMenu({ open }: { open: boolean }) {
 
         <div className="mt-7 space-y-3">
           <Link
-            href="/events"
+            href="/sundown-society"
             className="block rounded-full bg-amber px-6 py-3.5 text-center font-semibold text-navy"
-            data-cta="mobile-events"
+            data-cta="mobile-sundown-society"
           >
-            Events
+            Sundown Society
           </Link>
           <Link
             href="/cart"
