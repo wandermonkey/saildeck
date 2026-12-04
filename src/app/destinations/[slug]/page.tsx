@@ -12,7 +12,8 @@ import { Button, SectionTitle, Pill } from "@/components/ui";
 import { ArrowIcon, WhatsAppIcon, AnchorIcon, RouteIcon } from "@/components/icons";
 
 import { destinations, getDestination } from "@/data/destinations";
-import { yachtsInDestination, yachts, inr } from "@/data/yachts";
+import { inr } from "@/data/yachts";
+import { getYachts } from "@/lib/catalog/store";
 import { buildMetadata, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
 
@@ -44,7 +45,8 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   // (as happened when Tara moved from Goa to Mumbai). Checking fleet.length
   // rather than naming "rest-of-india" specifically means a destination page
   // can never silently render an empty grid just because the roster changed.
-  const localFleet = yachtsInDestination(d.slug);
+  const yachts = await getYachts();
+  const localFleet = yachts.filter((y) => y.destinations.includes(d.slug));
   const fleet = localFleet.length ? localFleet : yachts.slice(0, 6);
   const cheapest = Math.min(...fleet.map((y) => y.pricePerHour));
 

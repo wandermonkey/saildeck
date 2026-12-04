@@ -16,7 +16,8 @@ import {
   BoatIcon, RouteIcon, AnchorIcon, OccasionIcon, ClockIcon, WhatsAppIcon, MailIcon,
 } from "@/components/icons";
 
-import { yachts, getYacht, inr } from "@/data/yachts";
+import { inr, type Yacht } from "@/data/yachts";
+import { getYachts } from "@/lib/catalog/store";
 import { destinations } from "@/data/destinations";
 import { speedboatRoutes } from "@/data/speedboats";
 import { posts, formatPostDate } from "@/data/blog";
@@ -37,10 +38,10 @@ export const metadata: Metadata = buildMetadata({
 
 // Derived from the live fleet — see fleet/page.tsx for why this is computed
 // rather than a number typed into the FAQ answer below.
-const homeCheapestPerHour = Math.min(...yachts.map((y) => y.pricePerHour));
-const homePriciestPerHour = Math.max(...yachts.map((y) => y.pricePerHour));
-
-const homeFaqs = [
+const buildHomeFaqs = (yachts: Yacht[]) => {
+  const homeCheapestPerHour = Math.min(...yachts.map((y) => y.pricePerHour));
+  const homePriciestPerHour = Math.max(...yachts.map((y) => y.pricePerHour));
+  return [
   {
     q: "How much does it cost to rent a yacht in Mumbai?",
     a: `Saildeck yachts in Mumbai start at ${inr(homeCheapestPerHour)} per hour and run to ${inr(homePriciestPerHour)} per hour for the flagship. That is per boat, not per person — the captain, crew, fuel for the standard route and life jackets are all included. Catering, decoration and water sports are quoted separately.`,
@@ -70,6 +71,7 @@ const homeFaqs = [
     a: "Weekday charters can often be arranged the same week. Weekend slots, sunset departures and anything in December need two to three weeks' notice.",
   },
 ];
+};
 
 const services = [
   { href: "/fleet", title: "Yacht charters", blurb: "Private hire by the hour from Mumbai, Navi Mumbai and Goa.", icon: <BoatIcon className="h-6 w-6" /> },
@@ -100,8 +102,10 @@ const featuredSlugs: (string | null)[] = [
 ];
 
 export default async function HomePage() {
-  const reviews = await getReviews();
-  const featured = featuredSlugs.map((slug) => (slug ? getYacht(slug) : null));
+  const [reviews, yachts] = await Promise.all([getReviews(), getYachts()]);
+  const homeFaqs = buildHomeFaqs(yachts);
+  // A featured slug whose boat was hidden in the admin shows as an empty slot.
+  const featured = featuredSlugs.map((slug) => (slug ? yachts.find((y) => y.slug === slug) ?? null : null));
 
   return (
     <>

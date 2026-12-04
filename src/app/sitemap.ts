@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
-import { yachts } from "@/data/yachts";
 import { destinations } from "@/data/destinations";
 import { speedboatRoutes } from "@/data/speedboats";
-import { products } from "@/data/products";
+import { getYachts, getProducts } from "@/lib/catalog/store";
 import { managementServices, sailingSchoolPages, yachtSalesPages } from "@/data/pages";
 import { posts } from "@/data/blog";
 import { site } from "@/lib/site";
@@ -14,7 +13,8 @@ import { site } from "@/lib/site";
  * Priorities reflect commercial value: the city and speedboat pages rank above
  * the informational ones because they are what people search before booking.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [yachts, products] = await Promise.all([getYachts(), getProducts()]);
   const now = new Date();
   const url = (path: string) => new URL(path, site.url).toString();
 

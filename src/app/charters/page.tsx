@@ -12,7 +12,8 @@ import { Reveal } from "@/components/Reveal";
 import { SectionTitle, SectionHead } from "@/components/ui";
 import { OccasionIcon, ClockIcon, CheckIcon, ArrowIcon } from "@/components/icons";
 
-import { yachts, inr } from "@/data/yachts";
+import { inr, type Yacht } from "@/data/yachts";
+import { getYachts } from "@/lib/catalog/store";
 import { charterOccasions } from "@/data/company";
 import { destinations } from "@/data/destinations";
 import { buildMetadata, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo";
@@ -20,21 +21,26 @@ import { buildMetadata, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib
 // Derived from the live fleet rather than hardcoded, so this page cannot
 // quote a rate for a boat that no longer exists — see fleet/page.tsx for the
 // same pattern and why it matters.
-const cheapestPerHour = Math.min(...yachts.map((y) => y.pricePerHour));
-const priciestPerHour = Math.max(...yachts.map((y) => y.pricePerHour));
-
-export const metadata: Metadata = buildMetadata({
-  title: "Private Yacht Charters in India — Hourly Hire with Captain & Crew",
-  description: `Private yacht charters in Mumbai, Navi Mumbai and Goa from ${inr(cheapestPerHour)} per hour. Sunset cruises, birthdays, proposals, corporate offsites and full-day island charters with captain and crew.`,
-  path: "/charters",
+const hourlyRange = (yachts: Yacht[]) => ({
+  cheapestPerHour: Math.min(...yachts.map((y) => y.pricePerHour)),
+  priciestPerHour: Math.max(...yachts.map((y) => y.pricePerHour)),
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { cheapestPerHour } = hourlyRange(await getYachts());
+  return buildMetadata({
+    title: "Private Yacht Charters in India — Hourly Hire with Captain & Crew",
+    description: `Private yacht charters in Mumbai, Navi Mumbai and Goa from ${inr(cheapestPerHour)} per hour. Sunset cruises, birthdays, proposals, corporate offsites and full-day island charters with captain and crew.`,
+    path: "/charters",
+  });
+}
 
 const breadcrumb = [
   { name: "Home", path: "/" },
   { name: "Charters", path: "/charters" },
 ];
 
-const faqs = [
+const buildFaqs = ({ cheapestPerHour, priciestPerHour }: ReturnType<typeof hourlyRange>) => [
   {
     q: "How much does a private yacht charter cost in India?",
     a: `Saildeck charters start at ${inr(cheapestPerHour)} per hour and run to ${inr(priciestPerHour)} per hour for the flagship. That is per boat, not per person — the captain, crew, fuel for the standard route and life jackets are included.`,
@@ -85,7 +91,10 @@ const addOns = [
   "Ground transfers to the jetty",
 ];
 
-export default function ChartersPage() {
+export default async function ChartersPage() {
+  const yachts = await getYachts();
+  const { cheapestPerHour, priciestPerHour } = hourlyRange(yachts);
+  const faqs = buildFaqs({ cheapestPerHour, priciestPerHour });
   return (
     <>
       <JsonLd

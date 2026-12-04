@@ -113,7 +113,12 @@ const card = (id: string) =>
 const wide = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&h=1000&q=80`;
 
-export const products: Product[] = [
+/**
+ * SEED DATA ONLY. The live experiences are in the database (see
+ * src/lib/catalog/store.ts) and are edited from /admin/catalog. This list
+ * fills the database the first time it runs and is not read after that.
+ */
+export const seedProducts: Product[] = [
   {
     slug: "dinner-on-a-yacht",
     name: "Dinner on a Yacht",
@@ -574,4 +579,3 @@ export const products: Product[] = [
   },
 ];
 
-export const getProduct = (slug: string) => products.find((p) => p.slug === slug);

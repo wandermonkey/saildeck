@@ -14,17 +14,17 @@ import { RichText } from "@/components/RichText";
 import { Button, SectionTitle, Pill } from "@/components/ui";
 import { ArrowIcon, WhatsAppIcon, CheckIcon, CreditCardIcon } from "@/components/icons";
 
-import { products, getProduct } from "@/data/products";
+import { getProducts, getProduct } from "@/lib/catalog/store";
 import { buildMetadata, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
 
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) return buildMetadata({ title: "Not found", description: "", noIndex: true });
 
   return buildMetadata({
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  */
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) notFound();
 
   const breadcrumb = [
@@ -60,7 +60,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     { name: product.name, path: `/products/${product.slug}` },
   ];
 
-  const others = products.filter((p) => p.slug !== product.slug).slice(0, 4);
+  const others = (await getProducts()).filter((p) => p.slug !== product.slug).slice(0, 4);
 
   return (
     <>

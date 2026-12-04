@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { yachts, basePrice } from "@/data/yachts";
+import { basePrice, sortFleet } from "@/data/yachts";
+import { listCatalog } from "@/lib/catalog/store";
 import { ALL_SLOTS, getSlot, slotsOverlap } from "@/lib/booking/slots";
 import { listBookingsForRange } from "@/lib/booking/store";
 import { addDays, todayLocal } from "@/lib/booking/dates";
@@ -16,6 +17,10 @@ export default async function CalendarPage({
   searchParams: Promise<{ slug?: string; from?: string }>;
 }) {
   const sp = await searchParams;
+  // Hidden boats stay here so existing bookings on them can still be managed.
+  const entries = await listCatalog("yacht");
+  const hiddenSlugs = new Set(entries.filter((e) => e.hidden).map((e) => e.slug));
+  const yachts = sortFleet(entries.map((e) => e.data));
   const slug = yachts.some((y) => y.slug === sp.slug) ? sp.slug! : yachts[0].slug;
   const yacht = yachts.find((y) => y.slug === slug)!;
   const from = sp.from && DATE_RE.test(sp.from) ? sp.from : todayLocal();
@@ -45,6 +50,7 @@ export default async function CalendarPage({
               {yachts.map((y) => (
                 <option key={y.slug} value={y.slug}>
                   {y.name}
+                  {hiddenSlugs.has(y.slug) ? " (hidden)" : ""}
                 </option>
               ))}
             </select>

@@ -11,7 +11,7 @@ export default async function AdminUsersPage() {
   return (
     <div className="container-x py-8">
       <h1 className="font-display text-2xl text-navy">Admin accounts</h1>
-      <p className="mt-1 text-sm text-muted">Anyone with a login here can view and manage the booking calendar.</p>
+      <p className="mt-1 text-sm text-muted">Anyone with a login here can manage the booking calendar and edit the catalog.</p>
 
       <div className="mt-6 rounded-2xl border border-line bg-white p-5">
         <ul className="divide-y divide-line">

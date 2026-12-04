@@ -117,9 +117,7 @@ const standardFaqs = (name: string, guests: number) => [
   },
 ];
 
-/** Declared in whatever order makes the file easy to edit. The exported
- *  `yachts` below re-sorts this so `pinnedLast` boats always land at the
- *  end — don't read from this array directly. */
+/** Declared in whatever order makes the file easy to edit. */
 const allYachts: Yacht[] = [
   {
     /* Saildeck's own boat — photos and video from the Princess 61 folder.
@@ -2070,14 +2068,18 @@ const allYachts: Yacht[] = [
   },
 ];
 
-/** The actual fleet order every page should read from. A stable sort, so
- *  non-pinned boats keep their relative order from `allYachts` above and
- *  only the pinned ones shift to the end. */
-export const yachts: Yacht[] = [...allYachts].sort(
-  (a, b) => Number(!!a.pinnedLast) - Number(!!b.pinnedLast)
-);
+/**
+ * SEED DATA ONLY. The live fleet is in the database (see
+ * src/lib/catalog/store.ts) and is edited from /admin/catalog. This list
+ * fills the database the first time it runs and is not read after that, so
+ * edits made here will NOT reach the site once it has been seeded.
+ */
+export const seedYachts: Yacht[] = allYachts;
 
-export const getYacht = (slug: string) => yachts.find((y) => y.slug === slug);
+/** The fleet's display order: `pinnedLast` boats go to the end, everything
+ *  else keeps its order. A stable sort, applied to whatever list it is given. */
+export const sortFleet = (list: Yacht[]): Yacht[] =>
+  [...list].sort((a, b) => Number(!!a.pinnedLast) - Number(!!b.pinnedLast));
 
 /**
  * What every charter includes at no extra cost, shown just above the
@@ -2104,10 +2106,6 @@ export const basePrice = (yacht: Yacht): number =>
   yacht.pricingSlots?.length
     ? Math.min(...yacht.pricingSlots.map((s) => s.amount))
     : yacht.pricePerHour * 2;
-
-export const featuredYachts = yachts.filter((y) => y.featured);
-export const yachtsInDestination = (d: DestinationSlug) =>
-  yachts.filter((y) => y.destinations.includes(d));
 
 export const inr = (n: number) =>
   new Intl.NumberFormat("en-IN", {

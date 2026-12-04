@@ -54,6 +54,28 @@ CREATE TABLE IF NOT EXISTS admin_users (
   password_salt TEXT NOT NULL,
   created_at    INTEGER NOT NULL
 );
+
+-- Yachts and experiences ("products"), edited from /admin/catalog and served
+-- to the website and the mobile app. Each row's full record lives in data
+-- as JSON, in the same shape as the Yacht / Product types in src/data.
+CREATE TABLE IF NOT EXISTS catalog_items (
+  kind        TEXT NOT NULL,
+  slug        TEXT NOT NULL,
+  sort_order  INTEGER NOT NULL DEFAULT 0,
+  hidden      INTEGER NOT NULL DEFAULT 0,
+  data        TEXT NOT NULL,
+  created_at  INTEGER NOT NULL,
+  updated_at  INTEGER NOT NULL,
+  updated_by  TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (kind, slug)
+);
+
+-- One row per kind once it has been filled from the src/data seed files, so
+-- the seed runs exactly once and never brings back something an admin hid.
+CREATE TABLE IF NOT EXISTS catalog_seed (
+  kind       TEXT PRIMARY KEY,
+  seeded_at  INTEGER NOT NULL
+);
 `;
 
 let ready: Promise<Client> | null = null;

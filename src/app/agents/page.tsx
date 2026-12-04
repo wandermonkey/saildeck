@@ -14,7 +14,8 @@ import {
   UsersIcon, PinIcon, ArrowIcon, WhatsAppIcon, StarIcon,
 } from "@/components/icons";
 
-import { yachts, inr, type Yacht } from "@/data/yachts";
+import { inr, type Yacht } from "@/data/yachts";
+import { getYachts } from "@/lib/catalog/store";
 import { destinations, type DestinationSlug } from "@/data/destinations";
 import { buildMetadata, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo";
 import { whatsappLink, site } from "@/lib/site";
@@ -48,7 +49,8 @@ const locationNames = (slugs: Yacht["destinations"]) =>
  * and it's derived live so a boat moving city never needs a manual update.
  */
 const destinationOrder: DestinationSlug[] = ["mumbai", "goa", "navi-mumbai", "rest-of-india"];
-const fleetByDestination = destinationOrder
+const groupByDestination = (yachts: Yacht[]) =>
+  destinationOrder
   .map((slug) => ({
     slug,
     name: destinations.find((d) => d.slug === slug)?.name ?? slug,
@@ -136,7 +138,9 @@ const incentives = [
   },
 ];
 
-export default function AgentsPage() {
+export default async function AgentsPage() {
+  const yachts = await getYachts();
+  const fleetByDestination = groupByDestination(yachts);
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",

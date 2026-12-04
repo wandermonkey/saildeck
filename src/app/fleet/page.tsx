@@ -8,7 +8,8 @@ import { Reveal } from "@/components/Reveal";
 import { Faq } from "@/components/Faq";
 import { SectionTitle } from "@/components/ui";
 
-import { yachts, inr } from "@/data/yachts";
+import { inr, type Yacht } from "@/data/yachts";
+import { getYachts } from "@/lib/catalog/store";
 import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -16,18 +17,25 @@ import { site } from "@/lib/site";
 // strip and this metadata can never drift out of sync with yachts.ts the way
 // a fixed "nine boats" / "from ₹11,900" pair did the last time boats were
 // added or removed.
-const cheapestPerBoat = yachts.map((y) =>
-  y.pricingSlots?.length ? Math.min(...y.pricingSlots.map((s) => s.amount)) : y.pricePerHour
-);
-const fleetFrom = Math.min(...cheapestPerBoat);
-const guestCounts = yachts.map((y) => y.guests);
-const guestRange = `${Math.min(...guestCounts)} – ${Math.max(...guestCounts)} guests`;
+function fleetStats(yachts: Yacht[]) {
+  const cheapestPerBoat = yachts.map((y) =>
+    y.pricingSlots?.length ? Math.min(...y.pricingSlots.map((s) => s.amount)) : y.pricePerHour
+  );
+  const fleetFrom = Math.min(...cheapestPerBoat);
+  const guestCounts = yachts.map((y) => y.guests);
+  const guestRange = `${Math.min(...guestCounts)} – ${Math.max(...guestCounts)} guests`;
+  return { fleetFrom, guestRange };
+}
 
-export const metadata: Metadata = buildMetadata({
-  title: "Our Fleet — Yachts & Boats for Charter in Mumbai, Navi Mumbai & Goa",
-  description: `Browse the Saildeck fleet: ${yachts.length} yachts and catamarans for private charter in Mumbai, Navi Mumbai and Goa, from ${inr(fleetFrom)} with captain and crew included.`,
-  path: "/fleet",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const yachts = await getYachts();
+  const { fleetFrom } = fleetStats(yachts);
+  return buildMetadata({
+    title: "Our Fleet — Yachts & Boats for Charter in Mumbai, Navi Mumbai & Goa",
+    description: `Browse the Saildeck fleet: ${yachts.length} yachts and catamarans for private charter in Mumbai, Navi Mumbai and Goa, from ${inr(fleetFrom)} with captain and crew included.`,
+    path: "/fleet",
+  });
+}
 
 const breadcrumb = [
   { name: "Home", path: "/" },
@@ -53,7 +61,9 @@ const faqs = [
   },
 ];
 
-export default function FleetPage() {
+export default async function FleetPage() {
+  const yachts = await getYachts();
+  const { fleetFrom, guestRange } = fleetStats(yachts);
   // ItemList markup helps Google read this as a browsable collection.
   const itemList = {
     "@context": "https://schema.org",

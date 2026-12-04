@@ -37,8 +37,8 @@ export type BookingRow = {
   updatedAt: number;
 };
 
-const HOLD_MINUTES = 15;
-const DEPOSIT_RATE = 0.5;
+export const HOLD_MINUTES = 15;
+export const DEPOSIT_RATE = 0.5;
 
 function toRow(r: Record<string, unknown>): BookingRow {
   return {

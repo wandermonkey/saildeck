@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { Faq } from "@/components/Faq";
 import { SectionTitle } from "@/components/ui";
 
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/catalog/store";
 import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -43,7 +43,8 @@ const faqs = [
   },
 ];
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const products = await getProducts();
   // ItemList markup helps Google read this as a browsable collection.
   const itemList = {
     "@context": "https://schema.org",

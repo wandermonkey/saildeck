@@ -20,19 +20,22 @@ import {
   UsersIcon, RulerIcon, BedIcon, AnchorIcon, PinIcon, CreditCardIcon,
 } from "@/components/icons";
 
-import { yachts, getYacht, inr, standardInclusions, basePrice } from "@/data/yachts";
+import { inr, standardInclusions, basePrice } from "@/data/yachts";
+import { getYachts, getYacht } from "@/lib/catalog/store";
 import { destinations } from "@/data/destinations";
 import { buildMetadata, breadcrumbSchema, faqSchema, aggregateRatingSchema } from "@/lib/seo";
 import { site, whatsappLink, telLink } from "@/lib/site";
 
-/** Pre-renders all nine boat pages at build time — instant TTFB, perfect CWV. */
-export function generateStaticParams() {
-  return yachts.map((y) => ({ slug: y.slug }));
+/** Pre-renders every boat page at build time — instant TTFB, perfect CWV.
+ *  A boat added later in the admin renders on its first visit, then stays
+ *  cached until the next catalog edit. */
+export async function generateStaticParams() {
+  return (await getYachts()).map((y) => ({ slug: y.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const yacht = getYacht(slug);
+  const yacht = await getYacht(slug);
   if (!yacht) return buildMetadata({ title: "Boat not found", description: "", noIndex: true });
 
   const where = yacht.destinations
@@ -56,7 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function YachtPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const yacht = getYacht(slug);
+  const yacht = await getYacht(slug);
   if (!yacht) notFound();
 
   const places = yacht.destinations.map((d) => destinations.find((x) => x.slug === d)!).filter(Boolean);
@@ -104,7 +107,7 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
     },
   };
 
-  const similar = yachts
+  const similar = (await getYachts())
     .filter((y) => y.slug !== yacht.slug && y.destinations.some((d) => yacht.destinations.includes(d)))
     .slice(0, 3);
 

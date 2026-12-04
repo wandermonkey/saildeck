@@ -13,7 +13,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <Link href="/admin/calendar" className="text-white/80 transition-colors hover:text-white">
               Calendar
             </Link>
-            <Link href="/admin/users" className="text-white/80 transition-colors hover:text-white">
+            <Link href="/admin/catalog" className="text-white/80 transition-colors hover:text-white">
+              Catalog
+            </Link>
+            <Link href="/admin/users"className="text-white/80 transition-colors hover:text-white">
               Admins
             </Link>
           </nav>

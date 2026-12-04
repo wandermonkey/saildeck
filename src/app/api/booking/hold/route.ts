@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { createHold, type HoldItemInput } from "@/lib/booking/store";
+import { getAddon } from "@/lib/booking/addons";
+import { getYachts } from "@/lib/catalog/store";
+import { basePrice } from "@/data/yachts";
 
 type RequestItem = {
   yachtSlug?: string;
@@ -46,17 +49,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please include your name and a contact number." }, { status: 422 });
   }
 
-  const items: HoldItemInput[] = (body.items ?? []).map((item) => ({
-    yachtSlug: String(item.yachtSlug ?? ""),
-    yachtName: String(item.yachtName ?? ""),
-    bookingDate: String(item.bookingDate ?? ""),
-    slotId: String(item.slotId ?? ""),
-    basePrice: Number(item.basePrice ?? 0),
-    addons: (item.addons ?? []).map((a) => ({ id: String(a.id ?? ""), label: String(a.label ?? ""), price: Number(a.price ?? 0) })),
-    comment: String(item.comment ?? "").slice(0, 1000),
-  }));
+  // Prices come from the catalog and the add-on list on the server, never
+  // from the request — the browser (or the mobile app) only says which boat,
+  // slot and add-ons. Otherwise anyone could edit the request and pay a
+  // deposit on a price of their choosing.
+  const fleet = await getYachts();
+  const items: HoldItemInput[] = [];
+  for (const item of body.items ?? []) {
+    const yacht = fleet.find((y) => y.slug === String(item.yachtSlug ?? ""));
+    if (!yacht) {
+      return NextResponse.json({ error: "One of the boats in your cart is no longer available. Please remove it and try again." }, { status: 422 });
+    }
+    const addonIds = [...new Set((item.addons ?? []).map((a) => String(a.id ?? "")))];
+    items.push({
+      yachtSlug: yacht.slug,
+      yachtName: yacht.name,
+      bookingDate: String(item.bookingDate ?? ""),
+      slotId: String(item.slotId ?? ""),
+      basePrice: basePrice(yacht),
+      addons: addonIds.flatMap((id) => {
+        const addon = getAddon(id);
+        return addon ? [{ id: addon.id, label: addon.label, price: addon.price }] : [];
+      }),
+      comment: String(item.comment ?? "").slice(0, 1000),
+    });
+  }
 
-  if (items.length === 0 || items.some((i) => !i.yachtSlug || !i.bookingDate || !i.slotId)) {
+  if (items.length === 0 || items.some((i) => !/^\d{4}-\d{2}-\d{2}$/.test(i.bookingDate) || !i.slotId)) {
     return NextResponse.json({ error: "Cart is missing required details." }, { status: 422 });
   }
 
