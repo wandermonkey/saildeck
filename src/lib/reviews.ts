@@ -11,7 +11,10 @@ export type ReviewsResult = {
   profileUrl: string;
 };
 
-const PLACE_ID = process.env.GOOGLE_PLACE_ID;
+/** Saildeck's Google Business Profile ("Saildeck Sailing and Yachting in
+ *  India, Mumbai", Apollo Bunder). Public, so it lives here; the env var
+ *  only overrides it. Reviews still need GOOGLE_PLACES_API_KEY. */
+const PLACE_ID = process.env.GOOGLE_PLACE_ID || "ChIJ2ZiGzMDR5zsRLYhOXuXtqKQ";
 const API_KEY = process.env.GOOGLE_PLACES_API_KEY;
 
 /**
