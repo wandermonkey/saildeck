@@ -65,9 +65,31 @@ export default function SpeedboatsPage() {
     })),
   };
 
+  // The 5 real speedboats each only have a listing on this page, not their
+  // own detail route, so — unlike a fleet yacht's Product schema — `url`
+  // points at this page's anchor for that boat rather than a separate page.
+  // No single `price`: each boat has several route prices, not one list price.
+  const speedboatSchemas = speedboatFleet.map((boat) => ({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${boat.name} speedboat charter`,
+    description: `Private speedboat charter on the ${boat.name}, up to ${boat.capacity} guests, for Elephanta, Alibaug (Mandwa) and Navi Mumbai transfers from the Gateway of India.`,
+    // Absolute URLs — schema.org validators reject relative image paths.
+    image: boat.gallery.map((g) => new URL(g.src, site.url).toString()),
+    brand: { "@type": "Brand", name: site.name },
+    offers: {
+      "@type": "Offer",
+      price: Math.min(...boat.routePrices.flatMap((rp) => [rp.priceOneWay, rp.priceReturn].filter((p): p is number => p != null))),
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      url: `${site.url}/speedboats#${boat.slug}`,
+      seller: { "@id": `${site.url}/#business` },
+    },
+  }));
+
   return (
     <>
-      <JsonLd data={[breadcrumbSchema(breadcrumb), itemList, faqSchema(faqs)]} />
+      <JsonLd data={[breadcrumbSchema(breadcrumb), itemList, ...speedboatSchemas, faqSchema(faqs)]} />
 
       <PageHero
         breadcrumb={breadcrumb}

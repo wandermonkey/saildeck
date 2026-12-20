@@ -2147,6 +2147,144 @@ const newPosts: Post[] = [
       },
     ],
   },
+  {
+    slug: "birthday-celebration-on-a-yacht-in-mumbai",
+    title: "Birthday celebrations on a yacht in Mumbai: a complete guide",
+    excerpt:
+      "Which boat actually fits your group, what a birthday charter costs from a quiet evening for two to a 40-guest milestone bash, and how to keep a surprise party a surprise.",
+    seoTitle: "Birthday on a Yacht in Mumbai — Boats, Pricing & Planning",
+    seoDescription:
+      "Plan a birthday on a yacht in Mumbai: which boat fits your headcount, real whole-boat pricing from ₹5,000 to ₹1,35,000, decor and cake logistics, and surprise-party tips.",
+    category: "Guides",
+    date: "2026-11-15",
+    readMins: 8,
+    image: "https://images.unsplash.com/photo-1628336707631-68131ca720c3?auto=format&fit=crop&w=1800&q=80",
+    imageAlt: "Guests raising champagne glasses on a yacht deck",
+    body: [
+      {
+        paras: [
+          "A restaurant table for a birthday always has a ceiling — other diners, a time limit on the booking, a cake that has to be cut quietly so as not to disturb the next table. A **birthday on a yacht in Mumbai** removes all three at once: the boat is yours for the whole charter, nobody else is on it, and the cake can come out exactly when you want it to, with the skyline behind it instead of a restaurant's back wall.",
+          "The planning is genuinely simple once you know which boat fits your group and what is actually included — this is the complete version of that, written for Mumbai specifically rather than as a generic checklist.",
+        ],
+      },
+      {
+        heading: "Picking a boat for the headcount",
+        paras: [
+          "Pricing is per boat, not per person, for a standard two-hour charter — so the right boat is really a question of group size first and budget second. Mumbai's fleet runs from a five-guest sailboat to a 40-guest flybridge motor yacht, and the gap between them is bigger than most people expect.",
+        ],
+        bullets: [
+          "**A quiet birthday for 2–6** — the [5 Pax Sailing Boat](/fleet/5-pax-sailing-boat-charter-mumbai) or [XS 63](/fleet/xs-63-6-seater-sailboat-charter-mumbai), both wind-powered with no engine noise, from ₹5,000 for 2 hours.",
+          "**A close friend group of 7–10** — [Tikla Queen](/fleet/tikla-queen-8-pax-sailing-boat-mumbai) (8 guests, from ₹8,000) or [Flo](/fleet/flo-31-foot-sailing-yacht-mumbai) (8 guests, from ₹8,000).",
+          "**A birthday with a real cabin to retreat to** — [Nauti by Nature](/fleet/hanse-33-sailing-yacht-mumbai), a 33-foot Hanse for 12 guests with a forward cabin below deck, from ₹15,000.",
+          "**A bigger bash, 18–25 guests** — the [Blue Whale](/fleet/blue-whale-18-pax-motor-yacht-mumbai) (from ₹30,000) or the [Tara Sailing Catamaran](/fleet/tara-sailing-catamaran-mumbai) (25 guests, from ₹25,000), both with the deck space a party actually needs.",
+          "**A milestone birthday for the whole friend circle** — [Lagoon 54](/fleet/lagoon-54-luxury-catamaran-mumbai) (35 guests, from ₹75,000) or [Allegra](/fleet/allegra-luxury-motor-yacht-mumbai), Saildeck's largest-capacity charter at 40 guests, from ₹1,35,000.",
+          "Not sure which tier your group falls into? See [group size and boat size](/blog/group-size-boat-size-guide) for the longer version of this, or just message us the headcount and we'll recommend one.",
+        ],
+      },
+      {
+        heading: "What's included, and what costs extra",
+        paras: [
+          "Every charter rate covers the same floor, regardless of boat size — it's the add-ons that turn a plain charter into a party, and those are quoted separately so there's nothing unexpected at the jetty.",
+        ],
+        bullets: [
+          "Included: licensed captain and crew, fuel for the standard route, life jackets for every guest, and a Bluetooth sound system on most boats",
+          "Extra, quoted on request: decoration, a cake, catering, a bar setup, and a dedicated DJ for a bigger event",
+          "Ask what's included in writing before you pay a deposit — the same discipline that applies to [reading a charter quote properly](/blog/what-it-costs-to-rent-a-yacht-in-mumbai) for any booking applies here too",
+        ],
+      },
+      {
+        heading: "Decoration and the cake",
+        paras: [
+          "Balloon or floral decoration and a custom cake are the two most requested add-ons for a birthday charter, and both need roughly **48 hours' notice** to arrange properly — the cake, in particular, has to survive a short tender transfer from the jetty out to the boat at anchor, which is not something a last-minute bakery run handles well.",
+          "Confirm the exact decoration package and cake flavour a couple of days out rather than the morning of, and it arrives set up and ready rather than something the crew is still finishing when your guests board.",
+        ],
+      },
+      {
+        heading: "Keeping a surprise birthday a surprise",
+        paras: [
+          "If the birthday guest doesn't know, brief the crew in advance and they'll work around it — which boarding order gets the decorations unseen, when the cake stays below deck, and when everyone else goes quiet for the reveal. The single most common way a surprise birthday slips is the guest of honour seeing balloons or a banner the moment they step aboard, and it's entirely avoidable with a one-line heads-up to the operator before the date.",
+        ],
+      },
+      {
+        heading: "Timing it right",
+        paras: [
+          "The two-hour **sunset slot** is the most requested charter in the fleet for a reason, but it's also the most expensive and the hardest to book on a weekend — Saturday sunset in December sells out weeks ahead. A weekday evening or a late-morning slot gets you the same boat, the same crew and a near-empty harbour for less.",
+          "The season itself runs October to May. The southwest monsoon closes Mumbai charters entirely from roughly June to September, so a birthday planned for July needs a different venue, not a different operator.",
+        ],
+      },
+      {
+        heading: "Family and kids' birthdays",
+        paras: [
+          "A family birthday with younger guests works the same way, with two differences worth confirming when you book: **child-sized life jackets** (standard on every Saildeck boat, but worth confirming numbers in advance) and whether the route includes a calm anchorage rather than open-harbour chop if anyone on board gets seasick easily. Several boats also carry water toys as standard — see [water sports on a yacht charter](/blog/water-sports-on-a-yacht-charter) if swimming or kayaking at anchor is part of the plan.",
+        ],
+      },
+      {
+        heading: "Booking",
+        paras: [
+          "Everything above — boats, pricing and what's included — also lives on the [Birthday on a Yacht](/products/birthday-on-a-yacht) page. Message us with your date, headcount and whether it's a surprise, and we'll come back with a boat recommendation and a firm price rather than a catalogue to guess from. See the [fleet](/fleet) to browse boats directly, or [get in touch](/contact) with your date.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "anniversary-celebration-on-a-yacht-in-mumbai",
+    title: "Anniversary celebrations on a yacht in Mumbai",
+    excerpt:
+      "A private dinner at anchor with the skyline behind you, no neighbouring table to share the evening with — how to plan an anniversary on the water, from a quiet evening for two to a milestone family gathering.",
+    seoTitle: "Anniversary Cruise in Mumbai — Private Yacht Charter Guide",
+    seoDescription:
+      "Plan an anniversary on a yacht in Mumbai: a private dinner at anchor, timing it to sunset, the right boat for two or for the whole family, and decor and cake logistics.",
+    category: "Guides",
+    date: "2026-12-06",
+    readMins: 7,
+    image: "https://images.unsplash.com/photo-1599582350162-83106f579198?auto=format&fit=crop&w=1800&q=80",
+    imageAlt: "A couple sitting together at the stern of a yacht",
+    body: [
+      {
+        paras: [
+          "A restaurant table for an anniversary is still a table next to someone else's. An **anniversary on a yacht in Mumbai** is a boat with nobody on it but the two of you — or the family, if it's a milestone year — and the entire harbour and skyline as the only thing sharing the view.",
+          "The occasion changes more than the venue does. A first or fifth anniversary usually wants quiet and small; a twenty-fifth or fiftieth often turns into a proper family gathering. Here's how to plan either.",
+        ],
+      },
+      {
+        heading: "A quiet one for two",
+        paras: [
+          "For a couple marking the date alone, a small sailboat and two hours is usually all it takes — the [5 Pax Sailing Boat](/fleet/5-pax-sailing-boat-charter-mumbai) or [Flo](/fleet/flo-31-foot-sailing-yacht-mumbai), both from ₹5,000–₹8,000, put you on open water with no one else aboard but a captain who knows to stay out of the way. Our [Yacht Date](/products/yacht-date) package is built exactly for this — two people, two hours, nothing else on the agenda.",
+        ],
+      },
+      {
+        heading: "Dinner at anchor",
+        paras: [
+          "If the evening is really about the meal, book it as a proper sit-down dinner rather than drinks on deck. Our [Dinner on a Yacht](/products/dinner-on-a-yacht) package lays a table as you leave the Gateway of India, serves mains once the boat is anchored and the engine is off, and keeps the skyline lit up in view through dessert — catering, crockery and timing arranged, you just pick the menu and the hour.",
+        ],
+      },
+      {
+        heading: "Milestone anniversaries with family",
+        paras: [
+          "A twenty-fifth, fortieth or fiftieth anniversary often brings children, grandchildren and extended family rather than just the couple, which changes the boat you need. The [Tara Sailing Catamaran](/fleet/tara-sailing-catamaran-mumbai) (25 guests, from ₹25,000) or [Lagoon 54](/fleet/lagoon-54-luxury-catamaran-mumbai) (35 guests, from ₹75,000) have the flybridge lounges and deck space a multi-generation family needs without anyone feeling boxed in.",
+          "A short vow renewal works well on a milestone charter too — **guest capacity is fixed by the vessel's licence**, so confirm numbers early the same way you would for [a small wedding on board](/blog/wedding-proposal-on-a-yacht-india), and choose a boat with room for a family moving around rather than staying seated the whole time.",
+        ],
+      },
+      {
+        heading: "Timing it to the light",
+        paras: [
+          "Book the boat to leave roughly **ninety minutes before sunset** so you're anchored in open water exactly as the light turns — the single most reliable way to make an ordinary evening look like an occasion. Sunset time shifts by more than an hour across the year, so confirm the real time for your date rather than assuming a fixed evening slot. A [sunrise cruise](/products/sunrise-cruise) is the quieter, cheaper alternative if an early start suits the two of you better than a crowded sunset slot.",
+        ],
+      },
+      {
+        heading: "Decor, cake and keeping a surprise for your partner",
+        paras: [
+          "Floral decoration, a cake and a small toast setup are quoted separately from the charter and need roughly **48 hours' notice**, the same lead time as a birthday or proposal booking. If one partner is planning it without the other knowing, tell us — we'll book the charter under a generic occasion and time the decor to appear either before boarding or once you're underway, whichever keeps the surprise intact.",
+        ],
+      },
+      {
+        heading: "Booking",
+        paras: [
+          "See [charter types](/charters) for the full range of boats suited to a couple's evening or a family milestone, or [message us](/contact) with your date, the number of guests and whether it's a quiet one or a bigger celebration — we'll recommend a boat and confirm a price rather than leave you to guess from a catalogue.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const posts: Post[] = [...existingPosts, ...newPosts].sort((a, b) =>

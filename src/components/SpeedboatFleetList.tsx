@@ -27,7 +27,7 @@ export function SpeedboatFleetList({ boats }: { boats: SpeedboatFleetEntry[] }) 
 
         return (
           <Reveal key={boat.slug} delay={(i % 2) * 70}>
-            <div className="card group grid overflow-hidden md:grid-cols-2">
+            <div id={boat.slug} className="card group grid scroll-mt-24 overflow-hidden md:grid-cols-2">
               <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto">
                 <CardGallery images={boat.gallery} priority={i < 2} />
               </div>
