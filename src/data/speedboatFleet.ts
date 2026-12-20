@@ -23,8 +23,14 @@ export type SpeedboatFleetEntry = {
    * both — render whichever of the two is present for each route.
    */
   routePrices: { route: string; priceOneWay?: number; priceReturn?: number }[];
-  image: string;
-  imageAlt: string;
+  /**
+   * One or more photos, shown as a scrollable gallery on the listing (same
+   * `CardGallery` the fleet grid uses) so a visitor can tell the boats apart
+   * at a glance rather than judging them off a single frame. Most boats only
+   * have the one photo supplied so far — add more to `gallery` as they come
+   * in rather than wiring up a second field.
+   */
+  gallery: { src: string; alt: string }[];
 };
 
 export const speedboatFleet: SpeedboatFleetEntry[] = [
@@ -37,9 +43,12 @@ export const speedboatFleet: SpeedboatFleetEntry[] = [
       { route: "Mumbai to Navi Mumbai", priceReturn: 25000 },
       { route: "Mumbai to Elephanta", priceReturn: 24000 },
     ],
-    image: "/images/speedboats/baug-life-mahindra-33/baug-life-mahindra-33-speedboat-mumbai-harbour-sunset.jpg",
-    imageAlt:
-      "SB The Baug Life, a Mahindra 33 speedboat, cruising Mumbai harbour at sunset — private speedboat charter for Mandwa, Elephanta and Navi Mumbai transfers",
+    gallery: [
+      {
+        src: "/images/speedboats/baug-life-mahindra-33/baug-life-mahindra-33-speedboat-mumbai-harbour-sunset.jpg",
+        alt: "SB The Baug Life, a Mahindra 33 speedboat, cruising Mumbai harbour at sunset — private speedboat charter for Mandwa, Elephanta and Navi Mumbai transfers",
+      },
+    ],
   },
   {
     slug: "blue-whale-speedboat",
@@ -50,9 +59,12 @@ export const speedboatFleet: SpeedboatFleetEntry[] = [
       { route: "Mumbai to Navi Mumbai", priceOneWay: 22000 },
       { route: "Mumbai to Elephanta", priceOneWay: 18000 },
     ],
-    image: "/images/speedboats/blue-whale-speedboat/blue-whale-8-seater-speedboat-mumbai-to-mandwa.jpg",
-    imageAlt:
-      "Blue Whale, an 8-seater speedboat, moored in Mumbai harbour — private speedboat charter for Mandwa, Elephanta and Navi Mumbai transfers",
+    gallery: [
+      {
+        src: "/images/speedboats/blue-whale-speedboat/blue-whale-8-seater-speedboat-mumbai-to-mandwa.jpg",
+        alt: "Blue Whale, an 8-seater speedboat, moored in Mumbai harbour — private speedboat charter for Mandwa, Elephanta and Navi Mumbai transfers",
+      },
+    ],
   },
   {
     slug: "aqua-ferry",
@@ -63,9 +75,12 @@ export const speedboatFleet: SpeedboatFleetEntry[] = [
       { route: "Mumbai to Navi Mumbai", priceOneWay: 24000 },
       { route: "Mumbai to Elephanta", priceOneWay: 22000 },
     ],
-    image: "/images/speedboats/aqua-ferry-speedboat/aqua-ferry-12-seater-speedboat-mumbai-to-mandwa.jpg",
-    imageAlt:
-      "Aqua Ferry, a 12-seater cabin speedboat, moored in Mumbai harbour — private speedboat charter for Mandwa, Elephanta and Navi Mumbai transfers",
+    gallery: [
+      {
+        src: "/images/speedboats/aqua-ferry-speedboat/aqua-ferry-12-seater-speedboat-mumbai-to-mandwa.jpg",
+        alt: "Aqua Ferry, a 12-seater cabin speedboat, moored in Mumbai harbour — private speedboat charter for Mandwa, Elephanta and Navi Mumbai transfers",
+      },
+    ],
   },
   {
     slug: "lilah",
@@ -76,9 +91,12 @@ export const speedboatFleet: SpeedboatFleetEntry[] = [
       { route: "Mumbai to Navi Mumbai", priceOneWay: 25000 },
       { route: "Mumbai to Elephanta", priceOneWay: 24000 },
     ],
-    image: "/images/speedboats/lilah-speedboat/lilah-12-seater-speedboat-mumbai-charter.jpg",
-    imageAlt:
-      "S.B. Lilah, a 12-seater speedboat, anchored in Mumbai harbour — private speedboat charter for Mandwa, Elephanta and Navi Mumbai transfers",
+    gallery: [
+      {
+        src: "/images/speedboats/lilah-speedboat/lilah-12-seater-speedboat-mumbai-charter.jpg",
+        alt: "S.B. Lilah, a 12-seater speedboat, anchored in Mumbai harbour — private speedboat charter for Mandwa, Elephanta and Navi Mumbai transfers",
+      },
+    ],
   },
   {
     slug: "zamia",
@@ -89,8 +107,11 @@ export const speedboatFleet: SpeedboatFleetEntry[] = [
       { route: "Mumbai to Navi Mumbai", priceOneWay: 25000 },
       { route: "Mumbai to Elephanta", priceOneWay: 24000 },
     ],
-    image: "/images/speedboats/zamia-speedboat/zamia-8-seater-speedboat-mumbai-charter.jpg",
-    imageAlt:
-      "S.B. Zamia, an 8-seater speedboat, in Mumbai harbour — private speedboat charter for Mandwa, Elephanta and Navi Mumbai transfers",
+    gallery: [
+      {
+        src: "/images/speedboats/zamia-speedboat/zamia-8-seater-speedboat-mumbai-charter.jpg",
+        alt: "S.B. Zamia, an 8-seater speedboat, in Mumbai harbour — private speedboat charter for Mandwa, Elephanta and Navi Mumbai transfers",
+      },
+    ],
   },
 ];

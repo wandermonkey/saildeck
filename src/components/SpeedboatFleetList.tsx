@@ -1,8 +1,8 @@
-import Image from "next/image";
 import type { SpeedboatFleetEntry } from "@/data/speedboatFleet";
 import { inr } from "@/data/yachts";
 import { whatsappLink } from "@/lib/site";
 import { Reveal } from "./Reveal";
+import { CardGallery } from "./CardGallery";
 import { Pill } from "./ui";
 import { WhatsAppIcon } from "./icons";
 
@@ -27,15 +27,9 @@ export function SpeedboatFleetList({ boats }: { boats: SpeedboatFleetEntry[] }) 
 
         return (
           <Reveal key={boat.slug} delay={(i % 2) * 70}>
-            <div className="card grid overflow-hidden md:grid-cols-2">
-              <div className="relative aspect-[16/10] md:aspect-auto">
-                <Image
-                  src={boat.image}
-                  alt={boat.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
+            <div className="card group grid overflow-hidden md:grid-cols-2">
+              <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto">
+                <CardGallery images={boat.gallery} priority={i < 2} />
               </div>
 
               <div className="flex flex-col justify-center p-7 md:p-9">
