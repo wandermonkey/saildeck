@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { inr, type Yacht } from "@/data/yachts";
 import { CardGallery } from "./CardGallery";
-import { ArrowIcon, UsersIcon, RulerIcon, BedIcon } from "./icons";
+import { ArrowIcon, CheckIcon } from "./icons";
 
 /**
  * Listing card.
  *
  * The photo sits clean — no dark scrim, no text over it. Everything readable
  * lives on the white panel underneath, which was the brief: on a charter site
- * the boat has to be easy to see at a glance.
+ * the boat has to be easy to see at a glance. Type set in the bold sans
+ * (`font-body`) rather than the site's serif display face, and the bullets
+ * below the name are `yacht.highlights` — the boat's top 3 selling points —
+ * rather than raw guests/length/cabins specs.
  */
 export function YachtCard({ yacht, priority = false }: { yacht: Yacht; priority?: boolean }) {
   // Most boats run 2-hour slots, but a few (e.g. Allegra's 3-hour signature
@@ -34,15 +37,15 @@ export function YachtCard({ yacht, priority = false }: { yacht: Yacht; priority?
 
         <div className="pointer-events-none absolute left-3 top-3 flex gap-2">
           {yacht.mostBooked && (
-            <span className="rounded-full bg-amber px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-navy shadow-sm">
+            <span className="rounded-full bg-amber px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-navy shadow-sm">
               ★ Most booked
             </span>
           )}
-          <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-navy shadow-sm backdrop-blur">
+          <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-navy shadow-sm backdrop-blur">
             {yacht.category}
           </span>
           {yacht.wasPricePerHour && (
-            <span className="rounded-full bg-crimson px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-sm">
+            <span className="rounded-full bg-crimson px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm">
               Offer
             </span>
           )}
@@ -50,45 +53,48 @@ export function YachtCard({ yacht, priority = false }: { yacht: Yacht; priority?
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-xl leading-tight">
+        <h3 className="font-body text-xl font-extrabold leading-tight tracking-tight text-navy">
           <Link href={`/fleet/${yacht.slug}`} className="transition-colors hover:text-crimson">
             {yacht.name}
           </Link>
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{yacht.tagline}</p>
+        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{yacht.tagline}</p>
 
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted">
-          <li className="flex items-center gap-1.5"><UsersIcon className="h-3.5 w-3.5 text-teal" />{yacht.guests} guests</li>
-          <li className="flex items-center gap-1.5"><RulerIcon className="h-3.5 w-3.5 text-teal" />{yacht.lengthFt} ft</li>
-          <li className="flex items-center gap-1.5"><BedIcon className="h-3.5 w-3.5 text-teal" />{yacht.cabins} cabins</li>
+        <ul className="mt-3.5 flex flex-col gap-1.5">
+          {yacht.highlights.slice(0, 4).map((h) => (
+            <li key={h} className="flex items-start gap-2 text-[13px] font-medium leading-snug text-ink">
+              <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal" />
+              {h}
+            </li>
+          ))}
         </ul>
 
         <div className="mt-5 flex items-end justify-between border-t border-line pt-4">
           <div>
             {yacht.pricingSlots && yacht.pricingSlots.length > 0 ? (
               <>
-                <span className="text-xs text-muted">From </span>
-                <span className="font-display text-xl font-semibold text-navy">
+                <span className="text-xs font-medium text-muted">From </span>
+                <span className="font-body text-xl font-extrabold text-navy">
                   {inr(Math.min(...yacht.pricingSlots.map((s) => s.amount)))}
                 </span>
-                <span className="text-xs text-muted"> / {slotHours} hrs</span>
+                <span className="text-xs font-medium text-muted"> / {slotHours} hrs</span>
               </>
             ) : (
               <>
                 {yacht.wasPricePerHour && (
                   <span className="mr-1.5 text-xs text-faint line-through">{inr(yacht.wasPricePerHour)}</span>
                 )}
-                <span className="font-display text-xl font-semibold text-navy">{inr(yacht.pricePerHour)}</span>
-                <span className="text-xs text-muted"> /hour</span>
+                <span className="font-body text-xl font-extrabold text-navy">{inr(yacht.pricePerHour)}</span>
+                <span className="text-xs font-medium text-muted"> /hour</span>
               </>
             )}
           </div>
           <Link
             href={`/fleet/${yacht.slug}`}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-crimson transition-all group-hover:gap-2.5"
+            className="inline-flex items-center gap-1.5 rounded-full bg-crimson px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:bg-crimson-dark group-hover:gap-2.5 group-hover:shadow-md"
           >
-            View <ArrowIcon className="h-3.5 w-3.5" />
+            Book now <ArrowIcon className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
