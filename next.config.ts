@@ -68,6 +68,12 @@ const nextConfig: NextConfig = {
         destination: "/fleet",
         permanent: true,
       },
+      // MAC 30 listing removed at the user's request, 2026-12-21.
+      {
+        source: "/fleet/mac-30-sailing-yacht-mumbai",
+        destination: "/fleet",
+        permanent: true,
+      },
     ];
   },
   async headers() {

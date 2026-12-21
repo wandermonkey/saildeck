@@ -1986,7 +1986,7 @@ const newPosts: Post[] = [
         ],
         bullets: [
           "**Proposals and intimate couples' charters** — the [5 Pax Sailing Boat](/fleet/5-pax-sailing-boat-charter-mumbai) (from ₹2,000/hour, wind-powered, no engine noise) or [Flo](/fleet/flo-31-foot-sailing-yacht-mumbai), a 31-foot Jeanneau that's become a regular for exactly this — see our [proposal-on-a-yacht guide](/products/proposal-on-a-yacht) for the full package your client can add on top.",
-          "**Small group charters, birthdays and bachelor/bachelorette parties** — the [MAC 30](/fleet/mac-30-sailing-yacht-mumbai) (up to 10 guests) or [Nauti by Nature](/fleet/hanse-33-sailing-yacht-mumbai), a 33-foot Hanse with a real cabin below for when the group wants somewhere to retreat from the sun.",
+          "**Small group charters, birthdays and bachelor/bachelorette parties** — the [Feeling Nauti](/fleet/feeling-nauti-31-foot-sailing-yacht-mumbai) (up to 10 guests) or [Nauti by Nature](/fleet/hanse-33-sailing-yacht-mumbai), a 33-foot Hanse with a real cabin below for when the group wants somewhere to retreat from the sun.",
           "**Family day charters wanting more deck space** — [Nava](/fleet/nava-45-foot-sailing-yacht-mumbai), a 45-foot Jeanneau with a proper teak saloon, comfortably seats a mixed-age group for a half-day out.",
           "**Larger groups, up to 25 guests** — the [Tara Sailing Catamaran](/fleet/tara-sailing-catamaran-mumbai), stable, spacious and one of the easiest boats to sell to a client who's never sailed before.",
           "**Destination weddings and large-format events, up to 35 guests** — the [Lagoon 54](/fleet/lagoon-54-luxury-catamaran-mumbai), a 54-foot luxury sailing catamaran built for exactly this scale.",
@@ -2095,7 +2095,7 @@ const newPosts: Post[] = [
         bullets: [
           "**Just the two of you, nothing else** — the [5 Pax Sailing Boat](/fleet/5-pax-sailing-boat-charter-mumbai), wind-powered with no engine noise, from ₹3,500. The most intimate option on the water.",
           "**A proposal with a bit of occasion to it** — [Flo](/fleet/flo-31-foot-sailing-yacht-mumbai), a 31-foot Jeanneau that's become one of our regular picks for exactly this.",
-          "**A small group hiding nearby with a camera** — the [MAC 30](/fleet/mac-30-sailing-yacht-mumbai) or [Nauti by Nature](/fleet/hanse-33-sailing-yacht-mumbai), a 33-foot Hanse with a real cabin below to retreat into.",
+          "**A small group hiding nearby with a camera** — the [Feeling Nauti](/fleet/feeling-nauti-31-foot-sailing-yacht-mumbai) or [Nauti by Nature](/fleet/hanse-33-sailing-yacht-mumbai), a 33-foot Hanse with a real cabin below to retreat into.",
           "**A bigger entourage or a proposal that rolls into a party** — the [Tara Sailing Catamaran](/fleet/tara-sailing-catamaran-mumbai) or [Nava](/fleet/nava-45-foot-sailing-yacht-mumbai), both with enough deck space for a mixed-age group.",
           "**A fully produced, luxury proposal** — the [Princess 61](/fleet/princess-61-luxury-motor-yacht-mumbai) or [Vari 44](/fleet/vari-44-motor-yacht-mumbai), flybridge motor yachts with a cabin and room for a proper celebration straight after.",
           "Still not sure? Tell us the headcount and the vibe you want on WhatsApp and we'll recommend one rather than hand you a catalogue to guess from.",
