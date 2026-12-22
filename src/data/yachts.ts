@@ -2078,6 +2078,101 @@ const allYachts: Yacht[] = [
       ...standardFaqs("MacGregor 26", 6),
     ],
   },
+  {
+    /* Real photography — hull name "M.V. Dreamz", registration PNJ-995,
+       crimson-red and white livery. Gallery includes genuine guest photos
+       from charters (toasts, platters, night cruise) alongside the boat's
+       own drone and running shots. */
+    slug: "dreamz-33-foot-sports-motor-yacht-goa",
+    name: "Dreamz",
+    tagline: "A 33ft sports motor yacht on the Mandovi River, for up to 15 guests — birthdays, bachelor/bachelorette parties, anniversaries and sunset cruises.",
+    pricePerHour: 9000,
+    guests: 15,
+    lengthFt: 33,
+    cabins: 1,
+    crew: 2,
+    destinations: ["goa"],
+    category: "Motor Yacht",
+    highlights: [
+      "Bold crimson-red & white, Lamborghini-inspired finish",
+      "Up to 15 guests (10–12 is the sweet spot for movement)",
+      "Lower lounge/changing cabin with private washroom",
+      "Twin outboard power for smooth river & coastal runs",
+    ],
+    amenities: [
+      "Licensed captain & crew",
+      "Open-concept deck, cherry-red padded seating",
+      "Spacious shaded rear deck for group gatherings",
+      "Lower lounge/changing cabin, 2 berths",
+      "Private washroom below deck",
+      "On-board sound system",
+      "Mineral water, soft drinks & ice with ice box",
+    ],
+    gallery: [
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-hero-running-mandovi.jpg", alt: "M.V. Dreamz running on the Mandovi River with wooded riverbanks behind" },
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-drone-topdown-bow.jpg", alt: "Drone view straight down on Dreamz underway, a guest relaxing on the bow sun pad" },
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-rear-deck-seating-engines.jpg", alt: "The U-shaped crimson rear deck seating, table and twin outboard engines, with the M.V. Dreamz nameplate" },
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-cabin-lounge.jpg", alt: "The below-deck lounge cabin with Dreamz Yachts Goa branded cushions" },
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-washroom.jpg", alt: "The private washroom below deck, with shower, sink and toilet" },
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-group-toast-sunset.jpg", alt: "A group of guests toasting on the rear deck at golden hour, river and hills behind" },
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-platter-red-dress.jpg", alt: "A guest in a red dress enjoying a charcuterie platter and wine under the shaded rear deck" },
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-cheers-platter.jpg", alt: "Two guests toasting with wine over a charcuterie platter, bridge and riverbank behind" },
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-night-group.jpg", alt: "A family group gathered on the lit rear deck during a night cruise" },
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-sunset-bow-lounging.jpg", alt: "A guest lounging on the bow sun pad at sunset with a cable-stayed bridge behind" },
+      { src: "/images/fleet/dreamz-33-foot-sports-motor-yacht-goa/dreamz-deck-social-bridge.jpg", alt: "A group of guests seated on the rear deck with a cable-stayed bridge across the river behind" },
+    ],
+    videos: [],
+    description: [
+      "Want a head-turning private cruise on the **Mandovi River**? Meet **Dreamz** — a sleek 33ft sports motor yacht finished in a striking crimson-red and white, Lamborghini-inspired livery, built for up to **15 guests** celebrating birthdays, [bachelor and bachelorette outings](/blog/bachelorette-birthday-parties-on-a-yacht), anniversaries and golden-hour sunset cruises. She's based out of **Panjim**, on Goa's Mandovi river.",
+      "The open-concept hull pairs cherry-red padded seating with a spacious shaded rear deck for group gatherings, plus a lower lounge and changing cabin with two berths and a private washroom below deck — somewhere to change, cool off, or just get out of the sun between photos. It's a genuinely different feel from an open day boat, which is exactly why she's become a regular pick for groups who want the deck time to double as the party.",
+      "Guest capacity tops out at 15, fixed by the vessel's licence, though 10–12 guests is the sweet spot for everyone to move around comfortably — see our [guide to matching group size to boat size](/blog/group-size-boat-size-guide) if you're deciding between her and a smaller charter. A licensed captain and crew run the boat throughout, with twin outboard power suited to the Mandovi River, its backwaters, and calm coastal stretches out of Panjim and Britona.",
+      "Five 2-hour slots run through the day — 7 AM, 9 AM, 2 PM, 4 PM and 6 PM — as either an hour of cruising plus an hour at anchor, or a full two hours of cruising for those who'd rather keep moving. If this is your first time chartering in Goa, [our first-timers' guide to yachting here](/blog/yachting-in-goa-first-timers-guide) is worth a read, and dolphin sightings on the river-mouth routes are common — see [our guide to dolphin watching in Goa](/blog/dolphin-watching-in-goa) for timing.",
+      "Charter rate runs ₹18,000–₹24,000 for 2 hours, for the whole boat, not per person, depending on the cruising-versus-anchor split — and already includes the licensed captain and crew, fuel for the standard route, the on-board sound system, life jackets, mineral water, soft drinks and ice with an ice box. Custom celebration decor, catering and professional photography or videography are all easy to add. Boarding is arranged from the Panjim/Britona jetty area, with exact reporting details shared ahead of your departure. Message us on WhatsApp with your date, head count and occasion for a firm price.",
+    ],
+    specs: [
+      { label: "Type", value: "Sports motor yacht" },
+      { label: "Length overall", value: "33 ft" },
+      { label: "Layout", value: "Open deck, shaded rear seating, lower cabin with washroom" },
+      { label: "Propulsion", value: "Twin outboard engines" },
+      { label: "Guest capacity", value: "15 guests (10–12 recommended)" },
+      { label: "Home port", value: "Panjim / Mandovi river, Goa" },
+      { label: "Registration", value: "PNJ-995" },
+    ],
+    pricingSlots: [
+      { start: "7:00 AM", end: "9:00 AM", sailing: "1 hr cruising", anchorage: "1 hr anchorage", amount: 18000 },
+      { start: "9:00 AM", end: "11:00 AM", sailing: "1 hr cruising", anchorage: "1 hr anchorage", amount: 18000 },
+      { start: "2:00 PM", end: "4:00 PM", sailing: "1 hr cruising", anchorage: "1 hr anchorage", amount: 18000 },
+      { start: "4:00 PM", end: "6:00 PM", sailing: "1 hr cruising", anchorage: "1 hr anchorage", amount: 18000 },
+      { start: "6:00 PM", end: "8:00 PM", sailing: "1 hr cruising", anchorage: "1 hr anchorage", amount: 18000 },
+    ],
+    pricingExtras: [
+      "Full 2-hour cruising, in place of 1 hr cruising + 1 hr anchorage — ₹24,000 total",
+      "Custom celebration decor (balloons, flowers & setup) — from ₹3,500",
+      "Catering / snacks on board (per guest) — from ₹800",
+      "Professional photography & videography — from ₹12,000",
+    ],
+    pricingNote:
+      "Prices are for the whole boat, up to 15 guests — not per person. Same price on every slot; the range reflects cruising vs. anchor time, not time of day.",
+    faqs: [
+      {
+        q: "How much does it cost to charter Dreamz?",
+        a: "₹18,000 for a 2-hour slot split between cruising and anchor time, or ₹24,000 for a full 2 hours of continuous cruising — the price is the same regardless of time of day. Decor, catering and photography are all quoted separately.",
+      },
+      ...standardFaqs("Dreamz", 15),
+      {
+        q: "Is alcohol allowed on board?",
+        a: "Yes — unlike Saildeck's Mumbai sailboats, Dreamz permits guests to bring or pre-order drinks for the charter. Glassware, mixers and ice are provided; just let us know ahead of time if you'd like anything arranged.",
+      },
+      {
+        q: "Is this boat suitable for a bachelor or bachelorette party?",
+        a: "Yes — it's one of our most-booked boats for exactly that. The shaded rear deck seats a lively group comfortably, and the lower cabin gives everyone somewhere to change or regroup between photos.",
+      },
+      {
+        q: "Where exactly do we board, and is there a motorboat transfer?",
+        a: "Boarding is arranged directly from the Panjim/Britona jetty area — there's no separate tender transfer like on Saildeck's Mumbai sailboats. Your exact reporting point and time are confirmed ahead of your departure.",
+      },
+    ],
+  },
 ];
 
 /**
