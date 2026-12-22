@@ -1994,6 +1994,84 @@ const allYachts: Yacht[] = [
       },
     ],
   },
+  {
+    /* Real photography — hull name "Fin & Tonic", shot under full sail off
+       the Gateway of India with the Taj Mahal Palace behind her, plus
+       genuine guest-decor photos from the below-deck cabin. */
+    slug: "macgregor-26-sailing-yacht-mumbai",
+    name: "MacGregor 26",
+    tagline: "A pure, wind-powered sail from the Gateway of India for up to 6 guests, with a cabin below when you want shade.",
+    pricePerHour: 2800,
+    guests: 6,
+    lengthFt: 26,
+    cabins: 1,
+    crew: 1,
+    destinations: ["mumbai"],
+    category: "Sailing Yacht",
+    highlights: [
+      "Pure sailing with skyline views — two sails, no engine noise",
+      "Private charter with a qualified skipper, up to 6 guests",
+      "Below-deck cabin for shade or shelter, not just an open deck",
+      "Flexible 2-hour slots, five departures a day",
+    ],
+    amenities: [
+      "Private sailing yacht & skipper",
+      "Motorboat transfer, both ways",
+      "Life jackets for every guest",
+      "Below-deck cabin with seating",
+      "Basic on-board decor",
+    ],
+    gallery: [
+      { src: "/images/fleet/macgregor-26-sailing-yacht-mumbai/macgregor-26-hero-under-sail-taj.jpg", alt: "The sailing yacht Fin & Tonic under full sail off the Gateway of India, with the Taj Mahal Palace hotel behind her" },
+      { src: "/images/fleet/macgregor-26-sailing-yacht-mumbai/macgregor-26-couple-bow-under-sail.jpg", alt: "A couple seated at the bow under sail, looking out over the water" },
+      { src: "/images/fleet/macgregor-26-sailing-yacht-mumbai/macgregor-26-cabin-table.jpg", alt: "The below-deck cabin with a table laid for guests and bench seating either side" },
+      { src: "/images/fleet/macgregor-26-sailing-yacht-mumbai/macgregor-26-cabin-berth.jpg", alt: "The below-deck cabin's berth and seating, with portholes along the hull" },
+      { src: "/images/fleet/macgregor-26-sailing-yacht-mumbai/macgregor-26-birthday-25-cabin.jpg", alt: "A '25' birthday balloon display in the below-deck cabin, with champagne glasses set on the table" },
+      { src: "/images/fleet/macgregor-26-sailing-yacht-mumbai/macgregor-26-marry-me-cabin.jpg", alt: "A 'Marry Me' balloon banner and heart balloons set up in the below-deck cabin" },
+      { src: "/images/fleet/macgregor-26-sailing-yacht-mumbai/macgregor-26-birthday-flowers-cabin.jpg", alt: "A 'Happy Birthday' balloon display in the cabin, with a rose petal and flower arrangement on the table" },
+    ],
+    videos: [],
+    description: [
+      "The **MacGregor 26** is Saildeck's quintessential Mumbai sailing experience — a private, wind-powered sailing yacht for up to **6 guests**, combining real sailing under two sails with a comfortable cabin below deck and open seating up top. She departs from the **Gateway of India** in Colaba, the same jetty every Saildeck sailboat sails from, and sails out past the Taj Mahal Palace and into Mumbai Harbour and the Arabian Sea.",
+      "Unlike a motor yacht, nothing runs while you're underway — just two sails and the skipper trimming them, with the hull moving on wind alone. It's a quieter, more hands-on couple of hours on the water, and you're welcome to try the helm under the skipper's guidance if you'd like. No sailing experience is needed either way.",
+      "What sets the MacGregor 26 apart from Saildeck's smaller sailboats is the cabin below deck — open deck seating for soaking in the breeze and the skyline, plus a proper cabin with bench seating and a table when you want a break from the sun, or somewhere sheltered to set out a cake and decorations. It's the boat several of Saildeck's proposal and birthday guests choose for exactly that reason.",
+      "You meet the crew at **Jetty No. 5**, directly across the road from the Taj Mahal Palace's main entrance at the Gateway of India — arrive with a government photo ID. A motorboat carries you out to the yacht at anchor, roughly fifteen minutes each way, so a 2-hour slot gives about 90 minutes of actual sailing. [Our guide to Mumbai's departure jetties](/blog/mumbai-harbour-vs-marine-drive-yacht-boarding) covers the boarding point in more detail, and [our packing list for a yacht charter](/blog/what-to-pack-for-a-yacht-charter) covers what to wear — light clothing, a cap and flat, non-slip shoes rather than heels.",
+      "Six guests is comfortable for couples, families, [proposals](/blog/how-to-plan-a-proposal-on-a-yacht) and small [birthday](/blog/birthday-celebration-on-a-yacht-in-mumbai) or [anniversary](/blog/anniversary-celebration-on-a-yacht-in-mumbai) groups alike. Pricing runs ₹5,600 on weekday slots up to ₹8,000 on weekend and peak slots, for the whole boat — not per person. Message us on WhatsApp with your date and head count for a firm price and the day's exact reporting time.",
+    ],
+    specs: [
+      { label: "Builder", value: "MacGregor" },
+      { label: "Length overall", value: "26 ft" },
+      { label: "Layout", value: "Open deck, cabin below with bench seating" },
+      { label: "Propulsion", value: "Sail only (two sails) — no engine while sailing" },
+      { label: "Guest capacity", value: "6 guests" },
+      { label: "Home port", value: "Gateway of India, Mumbai" },
+    ],
+    pricingSlots: [
+      { start: "7:00 AM", end: "9:00 AM", sailing: "1.5 hr private sailing", anchorage: "30 min transfer, both ways", amount: 5600 },
+      { start: "9:00 AM", end: "11:00 AM", sailing: "1.5 hr private sailing", anchorage: "30 min transfer, both ways", amount: 5600 },
+      { start: "2:00 PM", end: "4:00 PM", sailing: "1.5 hr private sailing", anchorage: "30 min transfer, both ways", amount: 5600 },
+      { start: "4:00 PM", end: "6:00 PM", sailing: "1.5 hr private sailing", anchorage: "30 min transfer, both ways", amount: 5600 },
+      { start: "6:00 PM", end: "8:00 PM", sailing: "1.5 hr private sailing", anchorage: "30 min transfer, both ways", amount: 5600 },
+    ],
+    pricingExtras: [
+      "Celebration decor (balloons, flowers & setup) — from ₹2,500",
+      "Cake & flower bouquet on board — ₹950",
+      "Non-alcoholic celebratory drinks — ₹600",
+    ],
+    pricingNote:
+      "Prices are for the whole boat, up to 6 guests — not per person. ₹5,600 on weekday slots, rising to ₹8,000 on weekend and public-holiday slots. Alcohol is not permitted on board this vessel.",
+    faqs: [
+      {
+        q: "How much does the MacGregor 26 cost to charter?",
+        a: "₹5,600 for the whole boat on a weekday 2-hour slot, rising to ₹8,000 on weekend and public-holiday slots — the price is the same across the day's five departure times. Prices are for the whole boat, not per person.",
+      },
+      {
+        q: "What's the difference between this boat and Saildeck's smaller sailboats?",
+        a: "The MacGregor 26 has a proper cabin below deck with bench seating and a table, not just a curtained berth — somewhere sheltered to set up decor or a cake, or to get out of the sun. It carries up to 6 guests, one more than the XS 63.",
+      },
+      ...standardFaqs("MacGregor 26", 6),
+    ],
+  },
 ];
 
 /**
