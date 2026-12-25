@@ -7,6 +7,7 @@ import { AnchorIcon, UsersIcon, WhatsAppIcon, ArrowIcon } from "@/components/ico
 import { SundownBooking } from "@/components/sundown/SundownBooking";
 import { NextSailing } from "@/components/sundown/NextSailing";
 import { SundownFx } from "@/components/sundown/SundownFx";
+import { SundownLogo, SundownSymbol } from "@/components/sundown/SundownLogo";
 
 import { SUNDOWN, themes, runningOrder, included, sundownFaqs, tiers, specialDays } from "@/data/sundown";
 import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
@@ -190,22 +191,13 @@ export default function SundownSocietyPage() {
         <div className="container-x relative grid min-h-[calc(100svh-var(--nav-h))] items-center gap-12 pb-20 pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pt-6">
           {/* copy */}
           <div className="relative z-10">
-            <div className="sd-rise flex items-center gap-4" style={{ animationDelay: "0.05s" }}>
-              <Image src="/images/sundown/symbol.svg" alt="" width={112} height={188} priority className="h-16 w-auto shrink-0 md:h-20" />
+            <div className="sd-rise" style={{ animationDelay: "0.05s" }}>
               <NextSailing />
             </div>
 
-            <h1 className="font-pop mt-7 font-extrabold uppercase leading-[0.84] tracking-[-0.045em]" aria-label="Sundown Society">
-              <span aria-hidden="true" className="sd-neon-text block whitespace-nowrap text-[clamp(3.5rem,9.2vw,8.4rem)] text-white">
-                {"Sundown".split("").map((ch, i) => (
-                  <span key={i} className="sd-letter" style={{ animationDelay: `${0.15 + i * 0.06}s` }}>
-                    {ch}
-                  </span>
-                ))}
-              </span>
-              <span aria-hidden="true" className="sd-rise block whitespace-nowrap text-[clamp(3.3rem,8.6vw,7.8rem)]" style={{ animationDelay: "0.7s" }}>
-                <span className="sd-flow">Society</span>
-              </span>
+            <h1 className="sd-rise mt-8" style={{ animationDelay: "0.2s" }}>
+              <span className="sr-only">Sundown Society</span>
+              <SundownLogo className="sd-logo-glow h-auto w-full max-w-[46rem]" />
             </h1>
 
             <p className="sd-rise mt-7 max-w-lg text-lg leading-relaxed text-white/85 md:text-xl" style={{ animationDelay: "0.95s" }}>
@@ -274,7 +266,7 @@ export default function SundownSocietyPage() {
                 </text>
               </svg>
               <span className="absolute inset-0 grid place-items-center">
-                <Image src="/images/sundown/symbol-black.svg" alt="" width={112} height={188} className="h-14 w-auto md:h-[4.5rem]" />
+                <SundownSymbol tone="black" className="h-14 w-auto md:h-[4.5rem]" />
               </span>
             </div>
 
@@ -746,7 +738,7 @@ export default function SundownSocietyPage() {
           </div>
         </div>
         <div className="container-x relative mt-14 flex flex-col items-center gap-10 text-center">
-          <Image src="/images/sundown/logo-stacked.svg" alt="Sundown Society" width={432} height={406} className="h-auto w-52 md:w-64" />
+          <SundownLogo className="sd-logo-glow h-auto w-full max-w-md" />
           <a href="#book" className="sd-btn !px-10 !py-5 !text-lg" data-cta="sundown-closing-book">
             Grab your seat <ArrowIcon className="h-5 w-5" />
           </a>

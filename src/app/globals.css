@@ -252,6 +252,16 @@
 }
 
 .sundown h1, .sundown h2, .sundown h3 { color: #fff; }
+
+/* The Drop: the sun falling through the shared O of the logo */
+.sd-drop-ball { animation: sd-drop 4.5s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+@keyframes sd-drop {
+  0%, 10% { transform: translateY(var(--sd-fall)); }
+  38%, 90% { transform: translateY(0); }
+  100% { transform: translateY(var(--sd-fall)); }
+}
+.sd-logo-glow { filter: drop-shadow(0 0 28px rgba(0, 229, 255, 0.28)); }
+
 .sundown ::selection { background: var(--sd-coral); color: #fff; }
 .sundown :focus-visible { outline-color: var(--sd-gold); }
 
@@ -384,16 +394,6 @@
 /* Slow cinematic push-in on the hero photo. */
 .sd-kenburns { animation: sd-kenburns 24s ease-out both; transform-origin: 65% 60%; }
 @keyframes sd-kenburns { from { transform: scale(1.14); } to { transform: scale(1); } }
-
-/* "Sundown" rises in letter by letter. */
-.sd-letter {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(0.45em) rotate(4deg);
-  filter: blur(6px);
-  animation: sd-letter 1.1s var(--ease-out-expo) forwards;
-}
-@keyframes sd-letter { to { opacity: 1; transform: none; filter: blur(0); } }
 
 .sd-rise { opacity: 0; animation: sd-rise 1s var(--ease-out-expo) forwards; }
 @keyframes sd-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -587,7 +587,6 @@
 .sundown .sd-btn-ghost { border-color: var(--sd-aqua); box-shadow: 0 0 18px rgba(34, 243, 255, 0.3), inset 0 0 12px rgba(34, 243, 255, 0.15); }
 .sundown .sd-btn-ghost:hover { background: rgba(34, 243, 255, 0.12); border-color: var(--sd-aqua); }
 .sundown .sd-sticker { box-shadow: 0 0 24px color-mix(in srgb, currentColor 0%, var(--sd-rose) 45%), 0 12px 30px -10px rgba(0, 0, 0, 0.6); }
-.sd-neon-text { text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 24px var(--sd-rose), 0 0 48px var(--sd-violet); }
 
 /* Neon grid floor behind the hero, like a club light-wall. */
 .sd-grid-floor {

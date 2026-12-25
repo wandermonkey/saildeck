@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SundownLogo } from "@/components/sundown/SundownLogo";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   SUNDOWN,
@@ -354,7 +354,7 @@ export function SundownBooking() {
               <span>Boarding pass</span>
               <span>Princess 61</span>
             </div>
-            <Image src="/images/sundown/logo-black.svg" alt="Sundown Society" width={568} height={188} className="mt-4 h-auto w-56 max-w-full" />
+            <SundownLogo tone="black" className="mt-4 h-auto w-64 max-w-full" />
 
             <div className="mt-5 grid grid-cols-3 gap-3 text-xs">
               <PassField label="Date" value={sailing ? `${numFmt.format(sailing.date)} ${monFmt.format(sailing.date)}` : "—"} />
