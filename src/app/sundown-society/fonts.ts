@@ -1,9 +1,14 @@
-import { Bricolage_Grotesque } from "next/font/google";
+import localFont from "next/font/local";
 
-/** Bold, modern display face used only on the Sundown Society page. */
-export const pop = Bricolage_Grotesque({
-  subsets: ["latin"],
+/**
+ * Archivo Expanded, the typeface the Sundown Society logo is drawn from. The
+ * file is kept in the repo so a build never depends on reaching Google Fonts.
+ */
+export const pop = localFont({
+  src: "./archivo-latin.woff2",
   variable: "--font-pop",
   display: "swap",
-  weight: ["500", "700", "800"],
+  weight: "500 800",
+  // The latin file only covers a 112% width; tell the browser that is "normal".
+  declarations: [{ prop: "font-stretch", value: "112%" }],
 });

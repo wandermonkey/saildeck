@@ -159,16 +159,11 @@ export function SundownBooking() {
                   onClick={() => setIso(s.iso)}
                   className={`group relative w-[84px] shrink-0 snap-start overflow-hidden rounded-2xl border px-2 py-3 text-center transition-all duration-300 ${
                     active
-                      ? "-translate-y-1 border-transparent text-white shadow-[0_14px_30px_-12px_rgba(255,122,89,0.7)]"
+                      ? "border-transparent bg-[color:var(--sd-gold)] text-[color:var(--sd-night)]"
                       : s.special
                         ? "border-[color:var(--sd-gold)]/45 bg-[color:var(--sd-gold)]/[0.07] text-[color:var(--sd-cream)] hover:border-[color:var(--sd-gold)]"
                         : "border-white/10 bg-white/[0.03] text-[color:var(--sd-cream)]/80 hover:border-white/30"
                   }`}
-                  style={
-                    active
-                      ? { backgroundImage: `linear-gradient(160deg, ${s.theme.from}, ${s.theme.to})` }
-                      : undefined
-                  }
                 >
                   <span className="block text-[11px] uppercase tracking-[0.14em] opacity-80">
                     {dayFmt.format(s.date)}
@@ -179,12 +174,8 @@ export function SundownBooking() {
                   <span className="mt-1 block text-[11px] uppercase tracking-[0.14em] opacity-80">
                     {monFmt.format(s.date)}
                   </span>
-                  <span
-                    className="mx-auto mt-2 block h-1 w-6 rounded-full"
-                    style={{ background: active ? "rgba(255,255,255,0.85)" : s.theme.to }}
-                  />
                   {s.special ? (
-                    <span className="absolute right-1.5 top-1 text-[11px] text-[color:var(--sd-gold)]" title={s.special.name}>
+                    <span className={`absolute right-1.5 top-1 text-[11px] ${active ? "" : "text-[color:var(--sd-gold)]"}`} title={s.special.name}>
                       ✦
                     </span>
                   ) : (
@@ -202,9 +193,6 @@ export function SundownBooking() {
             <div
               key={sailing.iso}
               className="sd-fade mt-4 flex flex-col gap-4 rounded-2xl border border-white/10 p-5 sm:flex-row sm:items-center sm:justify-between"
-              style={{
-                backgroundImage: `linear-gradient(110deg, ${sailing.theme.from}55, transparent 70%)`,
-              }}
             >
               <div>
                 <p className="text-xs uppercase tracking-[0.18em] text-[color:var(--sd-gold)]">

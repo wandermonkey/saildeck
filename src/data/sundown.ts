@@ -20,6 +20,12 @@ export const SUNDOWN = {
   /** Christmas-to-New-Year week is peak on every sailing; special days are peak too. */
   peak: { from: "2026-12-24", to: "2027-01-01", uplift: 0.3 },
   buyout: 249999,
+  /**
+   * Turn on once the sailing dates below are the real, bookable schedule. It
+   * publishes every date to Google as an Event, which must never be done with
+   * test dates.
+   */
+  scheduleConfirmed: false,
 } as const;
 
 export type Tier = {
@@ -171,19 +177,20 @@ export const specialDays: Record<string, Special> = {
   "2027-03-08": { name: "International Women's Day", note: "Celebrating her, with an all-women DJ line-up.", theme: "socials" },
 };
 
+/** Times are relative because boarding moves with the sunset through the season. */
 export const runningOrder = [
-  { time: "4:30 PM", title: "Boarding", text: "Welcome drink at the Gateway of India. Shoes off, phones out." },
-  { time: "5:00 PM", title: "Cast off", text: "We slip out past the Taj and the anchored fleet into open harbour." },
-  { time: "6:00 PM", title: "Sunset at anchor", text: "Engines off. The sky goes amber, then rose, then violet." },
-  { time: "6:15 PM", title: "Golden-hour set", text: "The DJ takes it up a notch as the skyline lights come on." },
-  { time: "7:30 PM", title: "Last light home", text: "A slow cruise back under the lit-up Gateway." },
+  { time: "90 min before", title: "Boarding", text: "Welcome drink at the Gateway of India." },
+  { time: "60 min before", title: "Cast off", text: "Out past the Taj and the anchored fleet into open harbour." },
+  { time: "Sunset", title: "Drop anchor", text: "Engines off while the sky does its thing." },
+  { time: "After dark", title: "The DJ set", text: "The music lifts as the skyline lights come on." },
+  { time: "3 hours in", title: "Back ashore", text: "A slow cruise home under the lit-up Gateway." },
 ];
 
 export const included = [
   { title: "Open bar", text: "Signature cocktails, beer, wine and premium spirits, poured for three hours." },
   { title: "Live DJ", text: "A full set on a proper rig. Themed nights, never a playlist on shuffle." },
   { title: "Chef's canapés", text: "Passed bites from the galley, from sunset to the last song." },
-  { title: "Sunset at anchor", text: "Engines off off the Gateway for the moment the sun touches water." },
+  { title: "Sunset at anchor", text: "Engines off in the harbour for the moment the sun goes down." },
   { title: "Just 26 guests", text: "A 61-foot Princess, three decks, never crowded." },
   { title: "Licensed crew", text: "Captain and crew on board, life jackets for every guest." },
 ];
@@ -196,8 +203,16 @@ export const addOns = [
 
 export const sundownFaqs = [
   {
+    q: "How much does a sunset yacht party in Mumbai cost?",
+    a: "Sundown Society tickets start at ₹6,499 per person plus 18% GST. A Standard Deck seat is ₹7,999, Flybridge is ₹9,999, a Couple Pass is ₹14,999 and a Squad of 6 is ₹42,999. Special nights and Christmas to New Year week cost 30% more. The open bar, canapés and DJ are included.",
+  },
+  {
+    q: "Can I buy a single ticket, or do I have to book the whole yacht?",
+    a: "You can buy a single ticket. Sundown Society is a shared party for up to 26 guests, so you pay per person and don't need a group. If you want the yacht to yourselves, book it privately instead.",
+  },
+  {
     q: "Where do we board?",
-    a: "At the Gateway of India, Apollo Bunder, Colaba. We share the exact jetty and your crew contact on WhatsApp the morning of your sailing. Please arrive by 4:15 PM — we cast off on time to catch the sunset.",
+    a: "At the Gateway of India, Apollo Bunder, Colaba. We share the exact jetty and your crew contact on WhatsApp the morning of your sailing. Please arrive 15 minutes before the boarding time shown for your date, because we cast off on time to catch the sunset.",
   },
   {
     q: "What's included in the ticket?",
@@ -212,7 +227,7 @@ export const sundownFaqs = [
     a: "If the captain or port authority calls off a sailing for sea conditions, you choose: move to any other date, or a full refund. Cancellations by guests more than 72 hours out can be moved to another date; within 72 hours the seat is non-refundable but transferable to a friend.",
   },
   {
-    q: "Can we book the whole yacht?",
+    q: "Can we book the whole yacht for a private party?",
     a: "Yes. A private Sundown Society buyout gives you the boat, bar, DJ and canapés for up to 26 guests — popular for birthdays, team evenings and proposals. Weeknights are easiest to secure.",
   },
   {

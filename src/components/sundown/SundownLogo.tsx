@@ -54,13 +54,3 @@ export function SundownLogo({ tone = "colour", className }: Props) {
     </svg>
   );
 }
-
-/** Just the falling sun. */
-export function SundownSymbol({ tone = "colour", className }: Props) {
-  const id = useId();
-  return (
-    <svg viewBox="0 0 150 322" className={className} aria-hidden="true">
-      <Capsule id={id} tone={tone} x={0} height={322} />
-    </svg>
-  );
-}

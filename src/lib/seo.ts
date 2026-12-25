@@ -211,6 +211,59 @@ export function serviceSchema({
   };
 }
 
+/** One dated, ticketed event. Only publish dates that can really be booked. */
+export function eventSchema({
+  name,
+  description,
+  path,
+  image,
+  startDate,
+  endDate,
+  venue,
+  price,
+  capacity,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  image: string;
+  /** ISO 8601 with offset, e.g. 2027-01-02T16:45:00+05:30 */
+  startDate: string;
+  endDate: string;
+  venue: string;
+  price: number;
+  capacity: number;
+}) {
+  const url = new URL(path, site.url).toString();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name,
+    description,
+    image,
+    url,
+    startDate,
+    endDate,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    maximumAttendeeCapacity: capacity,
+    location: {
+      "@type": "Place",
+      name: venue,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: site.address.street,
+        addressLocality: site.address.city,
+        addressRegion: site.address.state,
+        postalCode: site.address.postalCode,
+        addressCountry: site.address.country,
+      },
+    },
+    organizer: { "@id": `${site.url}/#organization` },
+    offers: { "@type": "Offer", price, priceCurrency: "INR", availability: "https://schema.org/InStock", url },
+  };
+}
+
 export function articleSchema({
   title,
   description,

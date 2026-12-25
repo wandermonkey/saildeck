@@ -514,7 +514,7 @@ const newPosts: Post[] = [
       {
         heading: "3. The static harbour charter",
         paras: [
-          "For a party, a corporate event or a photo shoot, some charters barely move — the boat anchors close to the Gateway and stays there for the duration. Less motion, easier catering logistics, and the skyline stays in every photograph.",
+          "For a party, a corporate event or a photo shoot, some charters barely move — the boat anchors close to the Gateway and stays there for the duration. Less motion, easier catering logistics, and the skyline stays in every photograph. If you want that without hiring a boat, our [sunset yacht party](/sundown-society) sells single tickets.",
         ],
       },
       {
@@ -584,6 +584,7 @@ const newPosts: Post[] = [
         heading: "Booking tips",
         paras: [
           "Weekend sunset slots go first — book two to three weeks out if your date is a Saturday. Bring a light layer; it cools quickly once the sun is down and you are on open water. If you want the occasion to be more than a plain cruise, our [birthday and proposal charters](/charters) build decoration and catering into the same booking.",
+          "Don't have a group? You can also buy a single ticket to our [sunset yacht party in Mumbai](/sundown-society), with a DJ, open bar and canapés for up to 26 guests.",
         ],
       },
     ],
@@ -1613,7 +1614,7 @@ const newPosts: Post[] = [
       {
         heading: "Music and sound",
         paras: [
-          "Most boats carry a **Bluetooth sound system** as standard — confirm this before assuming you can just plug in a playlist. For a bigger event, a dedicated DJ can usually be arranged as an add-on.",
+          "Most boats carry a **Bluetooth sound system** as standard — confirm this before assuming you can just plug in a playlist. For a bigger event, a dedicated DJ can usually be arranged as an add-on. Smaller groups can join our ticketed [yacht party in Mumbai](/sundown-society), where the DJ and open bar are already on board.",
         ],
       },
       {

@@ -25,7 +25,7 @@ export function NextSailing() {
           <span className="hidden sm:inline">sunset ~{next.sunset}</span>
         </span>
       ) : (
-        <span>Sailing daily from the Gateway of India</span>
+        <span>Sailing every weekend from the Gateway of India</span>
       )}
     </div>
   );
