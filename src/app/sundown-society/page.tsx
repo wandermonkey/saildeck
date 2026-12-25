@@ -190,7 +190,8 @@ export default function SundownSocietyPage() {
         <div className="container-x relative grid min-h-[calc(100svh-var(--nav-h))] items-center gap-12 pb-20 pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pt-6">
           {/* copy */}
           <div className="relative z-10">
-            <div className="sd-rise" style={{ animationDelay: "0.05s" }}>
+            <div className="sd-rise flex items-center gap-4" style={{ animationDelay: "0.05s" }}>
+              <Image src="/images/sundown/symbol.svg" alt="" width={112} height={188} priority className="h-16 w-auto shrink-0 md:h-20" />
               <NextSailing />
             </div>
 
@@ -272,7 +273,9 @@ export default function SundownSocietyPage() {
                   <textPath href="#sd-badge" textLength="228" lengthAdjust="spacing">26 GUESTS ONLY ✦ OPEN BAR ✦ LIVE DJ ✦ </textPath>
                 </text>
               </svg>
-              <span className="absolute inset-0 grid place-items-center text-4xl">🌅</span>
+              <span className="absolute inset-0 grid place-items-center">
+                <Image src="/images/sundown/symbol-black.svg" alt="" width={112} height={188} className="h-14 w-auto md:h-[4.5rem]" />
+              </span>
             </div>
 
             <span className="sd-sticker absolute -right-2 top-[10%] z-10 bg-[color:var(--sd-rose)] text-white md:-right-5" style={{ "--r": "8deg" } as React.CSSProperties}>
@@ -742,7 +745,8 @@ export default function SundownSocietyPage() {
             ))}
           </div>
         </div>
-        <div className="container-x relative mt-12 text-center">
+        <div className="container-x relative mt-14 flex flex-col items-center gap-10 text-center">
+          <Image src="/images/sundown/logo-stacked.svg" alt="Sundown Society" width={432} height={406} className="h-auto w-52 md:w-64" />
           <a href="#book" className="sd-btn !px-10 !py-5 !text-lg" data-cta="sundown-closing-book">
             Grab your seat <ArrowIcon className="h-5 w-5" />
           </a>
