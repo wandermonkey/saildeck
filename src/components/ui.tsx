@@ -98,10 +98,10 @@ export function SectionTitle({
   return (
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
-      <h2 className={`mt-3 text-3xl leading-[1.1] md:text-[2.6rem] ${light ? "text-white" : ""}`}>
+      <h2 className={`mt-3.5 text-[2rem] leading-[1.12] md:text-[2.75rem] ${light ? "text-white" : ""}`}>
         {title} {accent && <span className="italic font-normal text-crimson">{accent}</span>}
       </h2>
-      {sub && <p className={`mt-4 leading-relaxed ${light ? "text-white/70" : "text-muted"}`}>{sub}</p>}
+      {sub && <p className={`mt-4 text-[1.0625rem] leading-[1.7] ${light ? "text-white/70" : "text-muted"}`}>{sub}</p>}
     </div>
   );
 }

@@ -18,6 +18,7 @@ import { SectionTitle, Pill } from "@/components/ui";
 import {
   CheckIcon, ArrowIcon, WhatsAppIcon, PhoneIcon,
   UsersIcon, RulerIcon, BedIcon, AnchorIcon, PinIcon, CreditCardIcon,
+  ShieldIcon, TagIcon, CalendarIcon,
 } from "@/components/icons";
 
 import { inr, standardInclusions, basePrice } from "@/data/yachts";
@@ -146,7 +147,7 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
       </PageHero>
 
       {/* ================= GALLERY + BOOKING ================= */}
-      <section className="py-8 md:py-10">
+      <section className="py-10 md:py-14">
         <div className="container-x grid gap-8 lg:grid-cols-[1fr_23rem] lg:items-start lg:gap-10">
           <div className="min-w-0">
             <Gallery shots={yacht.gallery} priority />
@@ -154,20 +155,22 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
 
           {/* Sticky booking card — the conversion anchor for the page */}
           <aside className="lg:sticky lg:top-28">
-            <div className="rounded-2xl border border-line bg-white p-6 shadow-[var(--shadow-card)]">
+            <div className="relative overflow-hidden rounded-[1.5rem] border border-line bg-white p-6 shadow-[var(--shadow-float)]">
+              <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-crimson via-crimson to-teal" aria-hidden="true" />
+
               <div className="flex items-end justify-between">
                 <div>
                   {cheapestSlot ? (
                     <>
                       <span className="text-sm text-muted">From </span>
-                      <span className="font-display text-3xl font-semibold text-navy">{inr(cheapestSlot.amount)}</span>
+                      <span className="font-display text-[2.1rem] font-semibold leading-none text-navy">{inr(cheapestSlot.amount)}</span>
                     </>
                   ) : (
                     <>
                       {yacht.wasPricePerHour && (
                         <span className="mr-2 text-sm text-faint line-through">{inr(yacht.wasPricePerHour)}</span>
                       )}
-                      <span className="font-display text-3xl font-semibold text-navy">{inr(yacht.pricePerHour)}</span>
+                      <span className="font-display text-[2.1rem] font-semibold leading-none text-navy">{inr(yacht.pricePerHour)}</span>
                       <span className="text-sm text-muted"> /hour</span>
                     </>
                   )}
@@ -176,12 +179,12 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
               </div>
 
               {cheapestSlot && (
-                <a href="#pricing" className="mt-1 inline-block text-xs font-medium text-crimson hover:underline">
-                  See Timings and Slot Options ↓
+                <a href="#pricing" className="mt-2 inline-block text-xs font-semibold text-crimson hover:underline">
+                  See timings and slot options ↓
                 </a>
               )}
 
-              <p className="mt-3 text-xs leading-relaxed text-muted">
+              <p className="mt-3 text-[0.8rem] leading-relaxed text-muted">
                 Includes captain, crew, fuel for the standard route and life jackets for
                 every guest.
               </p>
@@ -191,7 +194,7 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
               <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-5">
                 {specs.slice(0, 4).map((s) => (
                   <div key={s.label} className="flex items-center gap-2.5">
-                    <span className="text-teal">{s.icon}</span>
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-teal-soft text-teal">{s.icon}</span>
                     <div>
                       <dt className="text-[11px] uppercase tracking-wide text-faint">{s.label}</dt>
                       <dd className="text-sm font-semibold text-navy">{s.value}</dd>
@@ -206,11 +209,12 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cta="yacht-whatsapp"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 font-semibold text-[#04210f] transition-all hover:-translate-y-0.5"
+                  className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[#25D366] px-6 py-4 text-[0.95rem] font-semibold text-[#04210f] shadow-[0_10px_28px_-10px_rgba(37,211,102,0.65)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-8px_rgba(37,211,102,0.75)]"
                 >
                   <WhatsAppIcon className="h-5 w-5" />
-                  Check availability
+                  Check availability on WhatsApp
                 </a>
+                <p className="text-center text-[11px] text-faint">Usually replies within the hour</p>
                 <a
                   href="#enquire"
                   data-cta="yacht-form-jump"
@@ -218,22 +222,38 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
                 >
                   Send an enquiry <ArrowIcon className="h-4 w-4" />
                 </a>
-                <a
-                  href={telLink}
-                  data-cta="yacht-call"
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium text-navy transition-colors hover:border-crimson hover:text-crimson"
-                >
-                  <PhoneIcon className="h-4 w-4" />
-                  {site.phoneDisplay}
-                </a>
-                <Link
-                  href="/pay"
-                  data-cta="yacht-pay-now"
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium text-navy transition-colors hover:border-crimson hover:text-crimson"
-                >
-                  <CreditCardIcon className="h-4 w-4" />
-                  Pay now
-                </Link>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <a
+                    href={telLink}
+                    data-cta="yacht-call"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-line px-4 py-3 text-sm font-medium text-navy transition-colors hover:border-crimson hover:text-crimson"
+                  >
+                    <PhoneIcon className="h-4 w-4" />
+                    Call
+                  </a>
+                  <Link
+                    href="/pay"
+                    data-cta="yacht-pay-now"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-line px-4 py-3 text-sm font-medium text-navy transition-colors hover:border-crimson hover:text-crimson"
+                  >
+                    <CreditCardIcon className="h-4 w-4" />
+                    Pay now
+                  </Link>
+                </div>
+              </div>
+
+              {/* Trust row — same claims as the homepage trust strip, condensed */}
+              <div className="mt-6 grid grid-cols-3 gap-2 border-t border-line pt-5 text-center">
+                {[
+                  { icon: <ShieldIcon className="h-4 w-4" />, label: "Licensed crew" },
+                  { icon: <TagIcon className="h-4 w-4" />, label: "Transparent pricing" },
+                  { icon: <CalendarIcon className="h-4 w-4" />, label: "Free reschedule" },
+                ].map((t) => (
+                  <div key={t.label} className="flex flex-col items-center gap-1.5">
+                    <span className="text-teal">{t.icon}</span>
+                    <span className="text-[10.5px] font-medium leading-tight text-muted">{t.label}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </aside>
@@ -242,10 +262,10 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
 
       {/* ================= SPEC STRIP ================= */}
       <div className="border-y border-line bg-surface">
-        <div className="container-x grid grid-cols-2 gap-6 py-6 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="container-x grid grid-cols-2 gap-4 py-7 sm:grid-cols-3 lg:grid-cols-5">
           {specs.map((s) => (
-            <div key={s.label} className="flex items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-teal shadow-sm">{s.icon}</span>
+            <div key={s.label} className="flex items-center gap-3 rounded-xl bg-white p-3.5 shadow-sm">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-teal-soft text-teal">{s.icon}</span>
               <div className="min-w-0">
                 <div className="text-[11px] uppercase tracking-wide text-faint">{s.label}</div>
                 <div className="truncate font-display text-base font-semibold text-navy">{s.value}</div>
@@ -256,21 +276,25 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
       </div>
 
       {/* ================= DESCRIPTION ================= */}
-      <section className="py-14 md:py-18">
+      <section className="py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-16">
           <Reveal>
             <SectionTitle eyebrow="On board" title={`About the`} accent={yacht.name} />
 
             {yacht.description ? (
-              /* Hand-written copy for this boat — the text Google indexes. */
-              <div className="mt-6 space-y-4 leading-relaxed text-muted">
+              /* Hand-written copy for this boat — the text Google indexes.
+                 The opening paragraph runs a size up, like a magazine lede,
+                 then settles into the regular reading size. */
+              <div className="mt-6 space-y-5 text-[1.0625rem] leading-[1.75] text-ink/80">
                 {yacht.description.map((para, i) => (
-                  <p key={i}><RichText text={para} /></p>
+                  <p key={i} className={i === 0 ? "text-lg leading-[1.7] text-ink" : ""}>
+                    <RichText text={para} />
+                  </p>
                 ))}
               </div>
             ) : (
-            <div className="mt-6 space-y-4 leading-relaxed text-muted">
-              <p>
+            <div className="mt-6 space-y-5 text-[1.0625rem] leading-[1.75] text-ink/80">
+              <p className="text-lg leading-[1.7] text-ink">
                 The {yacht.name} is a {yacht.lengthFt}-foot {yacht.category.toLowerCase()} chartered by
                 the hour with a licensed captain and {yacht.crew} crew, carrying up to{" "}
                 {yacht.guests} guests
@@ -296,7 +320,7 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
 
             {yacht.pricingSlots && yacht.pricingSlots.length > 0 && (
               <div id="pricing" className="scroll-mt-28">
-                <h3 className="mt-10 font-display text-xl">Slots and Timings</h3>
+                <h3 className="mt-12 font-display text-2xl">Slots and timings</h3>
                 <PricingTable
                   slots={yacht.pricingSlots}
                   inclusions={standardInclusions(yacht)}
@@ -306,40 +330,48 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
               </div>
             )}
 
-            <h3 className="mt-10 font-display text-xl">What is on board</h3>
+            <h3 className="mt-12 font-display text-2xl">What is on board</h3>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {yacht.amenities.map((a) => (
-                <li key={a} className="flex items-center gap-3 text-sm text-muted">
-                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal-soft text-teal">
-                    <CheckIcon className="h-3 w-3" />
+                <li
+                  key={a}
+                  className="flex items-center gap-3 rounded-xl border border-line bg-white p-3.5 text-sm font-medium text-ink shadow-sm transition-colors hover:border-teal/40"
+                >
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-teal-soft text-teal">
+                    <CheckIcon className="h-3.5 w-3.5" />
                   </span>
                   {a}
                 </li>
               ))}
             </ul>
 
-            <div className="mt-10 rounded-2xl border border-line bg-surface p-6">
-              <h3 className="font-display text-base font-semibold">Good to know</h3>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
-                <li>· Two-hour minimum on weekends and public holidays, one hour midweek.</li>
-                <li>· Guest capacity is fixed by the vessel licence and cannot be exceeded.</li>
-                <li>· Charter season runs October to May; the monsoon closes operations.</li>
-                <li>· Weather cancellations called by the coast guard are rescheduled free.</li>
+            <div className="mt-12 rounded-2xl border border-line bg-surface p-6 md:p-7">
+              <h3 className="font-display text-lg font-semibold">Good to know</h3>
+              <ul className="mt-4 space-y-3 text-[0.95rem] leading-relaxed text-muted">
+                {[
+                  "Two-hour minimum on weekends and public holidays, one hour midweek.",
+                  "Guest capacity is fixed by the vessel licence and cannot be exceeded.",
+                  "Charter season runs October to May; the monsoon closes operations.",
+                  "Weather cancellations called by the coast guard are rescheduled free.",
+                ].map((line) => (
+                  <li key={line} className="flex items-start gap-3">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white text-crimson shadow-sm">
+                      <CheckIcon className="h-3 w-3" />
+                    </span>
+                    {line}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {yacht.specs && yacht.specs.length > 0 && (
               <>
-                {/* Plain label/value text lines rather than a table — a fixed
-                    two-column table forced a horizontal scroll on phones with
-                    long values (e.g. "Commercial passenger licence"). Each
-                    line wraps on its own now, so nothing is ever cropped. */}
-                <h3 className="mt-10 font-display text-xl">Specifications</h3>
-                <dl className="mt-4 divide-y divide-line text-sm">
+                <h3 className="mt-12 font-display text-2xl">Specifications</h3>
+                <dl className="mt-5 grid gap-3 sm:grid-cols-2">
                   {yacht.specs.map((s) => (
-                    <div key={s.label} className="py-3">
-                      <dt className="text-faint">{s.label}</dt>
-                      <dd className="mt-0.5 font-medium text-navy">{s.value}</dd>
+                    <div key={s.label} className="rounded-xl border border-line bg-white p-4">
+                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-faint">{s.label}</dt>
+                      <dd className="mt-1 font-display text-base font-medium text-navy">{s.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -348,9 +380,15 @@ export default async function YachtPage({ params }: { params: Promise<{ slug: st
           </Reveal>
 
           <Reveal delay={120} className="lg:sticky lg:top-28">
-            <div id="enquire" className="scroll-mt-28">
-              <h2 className="mb-4 font-display text-xl">Check {yacht.name} availability</h2>
-              <EnquiryForm preset="Yacht charter" />
+            <div id="enquire" className="scroll-mt-28 rounded-2xl border border-line bg-surface p-6 md:p-7">
+              <h2 className="font-display text-xl">Check {yacht.name} availability</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                Share your date and group size — we reply with options and a firm price,
+                usually within the hour.
+              </p>
+              <div className="mt-5">
+                <EnquiryForm preset="Yacht charter" />
+              </div>
             </div>
           </Reveal>
         </div>

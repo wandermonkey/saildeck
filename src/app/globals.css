@@ -74,6 +74,9 @@
     background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    letter-spacing: -0.006em;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
@@ -86,12 +89,17 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
     color: var(--color-navy);
     text-wrap: balance;
   }
 
-  p { text-wrap: pretty; }
+  /* Body copy defaults to a slightly larger, more generously leaded size than
+     Tailwind's text-sm/text-base — small, tight paragraphs were the main
+     "hard to read" complaint. Components can still opt into text-sm for
+     genuinely small print (labels, captions, legal notes). */
+  p { text-wrap: pretty; line-height: 1.7; }
 
   /* Visible focus ring — required for accessibility, checked by Lighthouse. */
   :focus-visible {
@@ -132,9 +140,9 @@
 /* The small uppercase kicker above a section heading. */
 @utility eyebrow {
   font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-crimson);
 }
