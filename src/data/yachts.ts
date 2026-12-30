@@ -2173,6 +2173,108 @@ const allYachts: Yacht[] = [
       },
     ],
   },
+  {
+    /* Saildeck's own boat, a Jeanneau 54 — the largest monohull sailing
+       yacht in the Mumbai fleet. Gallery is genuine photography (owner's
+       phone and drone shots); 6 of the 8 chosen photos were cropped from
+       portrait/near-square/ultra-wide originals to a 16:10 landscape ratio
+       so nothing gets cut off in the fixed-aspect gallery. One self-hosted
+       video (full sail, broadside) is included. Confirm exact passenger
+       licence headcount (quoted as 15–18 in the source copy) before this
+       goes live. */
+    slug: "avis-ark-jeanneau-54-sailing-yacht-mumbai",
+    name: "Avis Ark",
+    tagline: "A 54 ft French-built Jeanneau sailing yacht with an air-conditioned cabin, for up to 18 guests off the Gateway of India.",
+    pricePerHour: 15000,
+    guests: 18,
+    lengthFt: 54,
+    cabins: 1,
+    crew: 2,
+    destinations: ["mumbai"],
+    category: "Sailing Yacht",
+    highlights: [
+      "54 ft French-built Jeanneau — the largest monohull sailing yacht in our fleet",
+      "Air-conditioned cabin & washroom below deck",
+      "Wide, uncrowded cockpit seating for the whole group",
+      "Bluetooth sound system for your own playlist",
+    ],
+    amenities: [
+      "Private sailing yacht, skipper & deckhand",
+      "Air-conditioned cabin below deck",
+      "Washroom below deck",
+      "Teak-finished saloon with dining table",
+      "Bluetooth sound system",
+      "Motorboat transfer, both ways",
+      "Life jackets for every guest",
+      "Mineral water & ice box",
+    ],
+    gallery: [
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-jeanneau-54-sailing-mumbai-skyline.jpg", alt: "Avis Ark, a Jeanneau 54 sailing yacht, under full sail with guests on board near Mumbai" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-broadside-taj-mahal-palace-mumbai.jpg", alt: "Avis Ark's hull at anchor with the Taj Mahal Palace and Mumbai skyline behind" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-cockpit-forward-seating-mumbai-harbour.jpg", alt: "The forward cockpit seating with blue cushions, looking toward the companionway, moored in Mumbai Harbour" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-helm-wheel-mumbai-skyline.jpg", alt: "The helm and wheel with the Mumbai skyline in the background" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-cockpit-helm-wheel-detail.jpg", alt: "A closer view of the teak-trimmed wheel and cushioned cockpit seating" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-saloon-dining-table.jpg", alt: "The below-deck saloon with a cream leather dining booth and teak table" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-master-cabin-queen-bed.jpg", alt: "The air-conditioned cabin below deck with a queen-size berth" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-guests-celebration-on-deck.jpg", alt: "A group of guests celebrating on deck during a Mumbai Harbour charter" },
+    ],
+    videos: [
+      {
+        title: "Avis Ark under full sail, Mumbai Harbour",
+        src: "/videos/avis-ark-jeanneau-54-sailing-yacht-mumbai.mp4",
+        poster: "/videos/avis-ark-jeanneau-54-sailing-yacht-mumbai-poster.jpg",
+      },
+    ],
+    description: [
+      "Sail past the **Taj Mahal Palace** and the Mumbai skyline aboard **Avis Ark**, a French-built Jeanneau 54 — one of the largest and most comfortable sailing yachts available for private charter in the city, carrying up to **18 guests** from **Jetty No. 5, Gateway of India**, Colaba. At 54 feet she bridges the gap between a pure wind-powered sailboat and motor-yacht comfort, with an air-conditioned cabin and washroom below deck for anyone who wants to step out of the sun.",
+      "The open cockpit seats the whole group without anyone feeling crowded — useful for a [larger family charter](/blog/family-friendly-boating-mumbai-goa) or a [corporate outing](/blog/corporate-yacht-charters-india) that needs to look the part. Below deck, a teak-finished saloon with a proper dining table and the air-conditioned cabin give guests somewhere genuinely comfortable to retreat to, not just a bare cuddy. Guest capacity is fixed by the vessel's licence — see our [guide to group size and boat size](/blog/group-size-boat-size-guide) if you're deciding between her and a smaller sailboat.",
+      "Five 2-hour slots run through the day — 7 AM, 9 AM, 2 PM, 4 PM and 6 PM — each with roughly 1.5 hours of private sailing and a motorboat transfer each way from Jetty No. 5, opposite the Taj Mahal Palace Hotel's main entrance. The [4–6 PM golden-hour slot](/blog/sunset-cruises-in-mumbai-guide) is the most requested and worth booking two to three weeks ahead; our [guide to Mumbai's departure jetties](/blog/mumbai-harbour-vs-marine-drive-yacht-boarding) covers Jetty No. 5 in more detail. No sailing experience is needed — a skipper and deckhand run the boat throughout the charter.",
+      "Avis Ark is also one of our most-requested boats for a [proposal](/blog/how-to-plan-a-proposal-on-a-yacht) or an [anniversary](/blog/anniversary-celebration-on-a-yacht-in-mumbai) — the wide foredeck and teak lines photograph well against the Colaba skyline, and the cabin below gives a couple somewhere private between moments on deck.",
+      "Pricing runs from ₹30,000 to ₹42,000 for the whole boat on a 2-hour slot — not per person — depending on the day of the week and the slot, and already includes the skipper and deckhand, two-way motorboat transfer, life jackets, mineral water, ice and the on-board sound system. Decoration, a cake, a flower bouquet and catering are all easy to add — see the options below the pricing table. Message us on WhatsApp with your date, head count and occasion for a firm price.",
+    ],
+    specs: [
+      { label: "Builder & model", value: "Jeanneau 54 (France)" },
+      { label: "Length overall", value: "54 ft (16.16 m)" },
+      { label: "Layout", value: "Open cockpit, teak saloon, air-conditioned cabin & washroom below" },
+      { label: "Guest capacity", value: "Up to 18 guests" },
+      { label: "Home port", value: "Jetty No. 5, Gateway of India, Colaba, Mumbai" },
+      { label: "Registration", value: "Commercial passenger licence" },
+    ],
+    pricingSlots: [
+      { start: "7:00 AM", end: "9:00 AM", sailing: "~1.5 hr private sailing", anchorage: "Transfer, both ways", amount: 30000 },
+      { start: "9:00 AM", end: "11:00 AM", sailing: "~1.5 hr private sailing", anchorage: "Transfer, both ways", amount: 30000 },
+      { start: "2:00 PM", end: "4:00 PM", sailing: "~1.5 hr private sailing", anchorage: "Transfer, both ways", amount: 34000 },
+      { start: "4:00 PM", end: "6:00 PM", sailing: "~1.5 hr private sailing", anchorage: "Transfer, both ways", amount: 42000 },
+      { start: "6:00 PM", end: "8:00 PM", sailing: "~1.5 hr private sailing", anchorage: "Transfer, both ways", amount: 38000 },
+    ],
+    pricingExtras: [
+      "Custom celebration decor — quoted on request",
+      "Cake on board — ₹950",
+      "Flower bouquet on board — ₹850",
+      "Catering & photography — available on request",
+    ],
+    pricingNote:
+      "Prices are for the whole boat, up to 18 guests — not per person, plus GST. The golden-hour 4–6 PM slot runs highest; weekday morning and afternoon slots are more affordable. Light snacks and cake are generally welcome on board; alcohol depends on the port permits in force on your date, so check with us before buying anything.",
+    faqs: [
+      {
+        q: "How much does it cost to rent the Jeanneau 54 (Avis Ark) in Mumbai?",
+        a: "A 2-hour private charter starts from approximately ₹30,000 and runs up to ₹42,000 for the whole boat, plus GST, depending on the day of the week and the time slot. Message us on WhatsApp for an exact quote.",
+      },
+      ...standardFaqs("Avis Ark", 18),
+      {
+        q: "Does Avis Ark have an air-conditioned cabin?",
+        a: "Yes — unlike most of our smaller sailboats, she has a genuine air-conditioned cabin and washroom below deck, alongside a teak-finished saloon, so guests can step out of the sun or heat at any point during the charter.",
+      },
+      {
+        q: "Where exactly do we board the Jeanneau 54 in Mumbai?",
+        a: "Boarding is at Jetty No. 5, Apollo Bunder, Colaba — directly opposite the Taj Mahal Palace Hotel's main entrance. A motorboat tender takes your group out to the yacht at anchor, roughly 10–15 minutes each way.",
+      },
+      {
+        q: "Is Avis Ark suitable for a proposal, anniversary or corporate event?",
+        a: "Yes — her size, the wide foredeck and the Colaba skyline backdrop make her one of our most-requested boats for exactly these occasions, and the air-conditioned cabin gives couples or a hosting team somewhere private to step away to.",
+      },
+    ],
+  },
 ];
 
 /**
