@@ -2217,6 +2217,14 @@ const allYachts: Yacht[] = [
       { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-saloon-dining-table.jpg", alt: "The below-deck saloon with a cream leather dining booth and teak table" },
       { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-master-cabin-queen-bed.jpg", alt: "The air-conditioned cabin below deck with a queen-size berth" },
       { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-guests-celebration-on-deck.jpg", alt: "A group of guests celebrating on deck during a Mumbai Harbour charter" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-sunset-sailing-gateway-of-india.jpg", alt: "Avis Ark under full sail at golden hour, passing the Gateway of India with guests on board" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-aerial-full-sail-guests-waving-mumbai-skyline.jpg", alt: "Aerial view of Avis Ark under full sail with guests waving on deck and the Mumbai skyline behind" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-broadside-full-sail-taj-mahal-palace.jpg", alt: "Avis Ark under full sail passing the Taj Mahal Palace hotel and Gateway of India" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-guests-relaxing-cockpit-sail-mumbai.jpg", alt: "Guests relaxing in the cockpit under the bimini shade while Avis Ark sails through Mumbai Harbour" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-cockpit-helm-view-gateway-of-india.jpg", alt: "View from the helm across the cockpit seating with the Gateway of India in the distance" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-bow-view-companionway-gateway-of-india.jpg", alt: "Looking forward from the cockpit toward the companionway and bow, with the Gateway of India behind" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-crew-trimming-sail-mumbai-harbour.jpg", alt: "Crew trimming the sail on deck while under way in Mumbai Harbour" },
+      { src: "/images/fleet/avis-ark-jeanneau-54-sailing-yacht-mumbai/avis-ark-guest-relaxing-bow-sunset.jpg", alt: "A guest relaxing on the bow at sunset, looking out over Mumbai Harbour" },
     ],
     videos: [
       {
